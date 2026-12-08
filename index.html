@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARQUITECTURA DEL ALUMINIO | Espacios con Luz, Diseño y Estructura</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display, Space Grotesk & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Variables CSS para Light / Dark Mode -->
+    <style>
+        :root {
+            --bg-primary: #F8F9FA;
+            --bg-secondary: #ECEEF0;
+            --bg-card: #FFFFFF;
+            --text-primary: #181A1D;
+            --text-secondary: #5A6069;
+            --border-subtle: rgba(24, 26, 29, 0.10);
+            --accent-bronze: #9E7B56;
+            --accent-bronze-hover: #856544;
+        }
+
+        html.dark {
+            --bg-primary: #121417;
+            --bg-secondary: #1A1D22;
+            --bg-card: #21252B;
+            --text-primary: #F3F4F6;
+            --text-secondary: #9CA3AF;
+            --border-subtle: rgba(255, 255, 255, 0.10);
+            --accent-bronze: #B8936C;
+            --accent-bronze-hover: #CFA980;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        .theme-surface {
+            background-color: var(--bg-secondary);
+            transition: background-color 0.35s ease;
+        }
+
+        .theme-card {
+            background-color: var(--bg-card);
+            border-color: var(--border-subtle);
+            transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .theme-text-muted {
+            color: var(--text-secondary);
+        }
+
+        .theme-border {
+            border-color: var(--border-subtle);
+        }
+
+        .theme-input {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            border-color: var(--border-subtle);
+        }
+
+        .font-editorial {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+    </style>
+
+    <!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'alu-dark': '#181A1D',
+                        'alu-bronze': 'var(--accent-bronze)',
+                        'alu-bronze-hover': 'var(--accent-bronze-hover)',
+                    },
+                    fontFamily: {
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                        editorial: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Script temprano para aplicar el tema guardado sin parpadeos -->
+    <script>
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+</head>
+<body class="font-sans antialiased selection:bg-alu-bronze selection:text-white overflow-x-hidden">
+
+    <!-- Notificación Toast Flotante -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none max-w-sm w-full bg-alu-dark text-white px-6 py-4 rounded-xl shadow-2xl border border-alu-bronze/40 flex items-center gap-4">
+        <span id="toast-icon-wrap" class="text-alu-bronze shrink-0">
+            <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+        </span>
+        <div>
+            <h4 id="toast-title" class="font-medium text-sm text-white">Notificación</h4>
+            <p id="toast-message" class="text-xs text-gray-300 mt-0.5">Acción completada correctamente.</p>
+        </div>
+    </div>
+
+    <!-- HEADER / NAVEGACIÓN MINIMALISTA -->
+    <header class="sticky top-0 z-40 backdrop-blur-md border-b theme-border bg-[var(--bg-primary)]/90 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Logotipo Corporativo -->
+                <a href="#inicio" class="flex items-center gap-3.5 group shrink-0">
+                    <div class="w-10 h-10 bg-alu-dark dark:bg-white/10 text-white flex items-center justify-center rounded-lg border border-alu-bronze/50 transition-colors">
+                        <svg class="w-5 h-5 text-alu-bronze" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 20L12 4L20 20H16.5L12 10.5L7.5 20H4Z" />
+                            <line x1="8" y1="16" x2="16" y2="16" />
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display text-sm sm:text-lg font-bold tracking-wider leading-none uppercase">Arquitectura del Aluminio</span>
+                        <span data-i18n="brandSubtitle" class="font-editorial italic text-xs theme-text-muted mt-1">Arquitectura en Aluminio & Estructuras</span>
+                    </div>
+                </a>
+
+                <!-- Menú Desktop (4 enlaces esenciales) -->
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-medium">
+                    <a href="#soluciones" data-i18n="navSolutions" class="hover:text-alu-bronze transition-colors py-2">Soluciones</a>
+                    <a href="#proyectos" data-i18n="navProjects" class="hover:text-alu-bronze transition-colors py-2">Proyectos</a>
+                    <a href="#nosotros" data-i18n="navAbout" class="hover:text-alu-bronze transition-colors py-2">Nosotros</a>
+                    <a href="#contacto" data-i18n="navContact" class="hover:text-alu-bronze transition-colors py-2">Contacto</a>
+                </nav>
+
+                <!-- Acciones Derecha: Dropdown Idiomas + Switch Light/Dark Mode + CTA -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    
+                    <!-- Selector Dropdown de Idioma -->
+                    <div class="relative" id="lang-dropdown-container">
+                        <button id="lang-dropdown-btn" onclick="toggleLangDropdown(event)" aria-label="Seleccionar idioma" aria-expanded="false"
+                                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg theme-surface border theme-border hover:border-alu-bronze text-xs font-semibold tracking-wider uppercase transition-colors focus:outline-none">
+                            <i data-lucide="globe" class="w-3.5 h-3.5 text-alu-bronze"></i>
+                            <span id="current-lang-code">ES</span>
+                            <i data-lucide="chevron-down" id="lang-chevron" class="w-3.5 h-3.5 theme-text-muted transition-transform duration-200"></i>
+                        </button>
+
+                        <!-- Lista desplegable de los 6 idiomas -->
+                        <div id="lang-dropdown-menu" class="hidden absolute right-0 mt-2 w-44 rounded-xl theme-card border shadow-xl py-1.5 z-50 overflow-hidden">
+                            <button onclick="setLanguage('es')" data-lang-opt="es" class="lang-option w-full px-4 py-2.5 text-left text-xs font-medium flex items-center justify-between hover:bg-alu-bronze/10 transition-colors">
+                                <span>Castellano</span>
+                                <span class="text-[10px] font-bold uppercase text-alu-bronze">ES</span>
+                            </button>
+                            <button onclick="setLanguage('ca')" data-lang-opt="ca" class="lang-option w-full px-4 py-2.5 text-left text-xs font-medium flex items-center justify-between hover:bg-alu-bronze/10 transition-colors">
+                                <span>Català</span>
+                                <span class="text-[10px] font-bold uppercase theme-text-muted">CA</span>
+                            </button>
+                            <button onclick="setLanguage('fr')" data-lang-opt="fr" class="lang-option w-full px-4 py-2.5 text-left text-xs font-medium flex items-center justify-between hover:bg-alu-bronze/10 transition-colors">
+                                <span>Français</span>
+                                <span class="text-[10px] font-bold uppercase theme-text-muted">FR</span>
+                            </button>
+                            <button onclick="setLanguage('en')" data-lang-opt="en" class="lang-option w-full px-4 py-2.5 text-left text-xs font-medium flex items-center justify-between hover:bg-alu-bronze/10 transition-colors">
+                                <span>English</span>
+                                <span class="text-[10px] font-bold uppercase theme-text-muted">EN</span>
+                            </button>
+                            <button onclick="setLanguage('de')" data-lang-opt="de" class="lang-option w-full px-4 py-2.5 text-left text-xs font-medium flex items-center justify-between hover:bg-alu-bronze/10 transition-colors">
+                                <span>Deutsch</span>
+                                <span class="text-[10px] font-bold uppercase theme-text-muted">DE</span>
+                            </button>
+                            <button onclick="setLanguage('ru')" data-lang-opt="ru" class="lang-option w-full px-4 py-2.5 text-left text-xs font-medium flex items-center justify-between hover:bg-alu-bronze/10 transition-colors">
+                                <span>Русский</span>
+                                <span class="text-[10px] font-bold uppercase theme-text-muted">RU</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Interruptor Light / Dark Mode -->
+                    <button id="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar entre modo claro y oscuro" title="Cambiar tema claro/oscuro"
+                            class="relative inline-flex items-center w-14 h-8 rounded-full p-1 theme-surface border theme-border transition-colors focus:outline-none shrink-0">
+                        <span class="sr-only">Cambiar tema</span>
+                        <span id="theme-thumb" class="w-6 h-6 rounded-full bg-white dark:bg-alu-dark shadow-md transform transition-transform duration-300 flex items-center justify-center text-alu-bronze translate-x-0 dark:translate-x-6">
+                            <span id="theme-icon-sun" class="block dark:hidden"><i data-lucide="sun" class="w-3.5 h-3.5"></i></span>
+                            <span id="theme-icon-moon" class="hidden dark:block"><i data-lucide="moon" class="w-3.5 h-3.5"></i></span>
+                        </span>
+                    </button>
+
+                    <!-- Botón CTA Desktop -->
+                    <a href="#contacto" class="hidden sm:inline-flex items-center gap-2 bg-alu-bronze hover:bg-alu-bronze-hover text-white text-xs uppercase tracking-wider font-semibold px-5 py-3 rounded-lg transition-all duration-300 shadow-sm shrink-0">
+                        <span data-i18n="navCta">Hablemos</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </a>
+
+                    <!-- Botón Menú Móvil -->
+                    <button onclick="toggleMobileMenu()" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t theme-border bg-[var(--bg-primary)] px-6 py-6 space-y-4 shadow-xl">
+            <nav class="flex flex-col space-y-3 text-base font-medium">
+                <a href="#soluciones" onclick="toggleMobileMenu()" data-i18n="navSolutions" class="py-2 border-b theme-border hover:text-alu-bronze">Soluciones</a>
+                <a href="#proyectos" onclick="toggleMobileMenu()" data-i18n="navProjects" class="py-2 border-b theme-border hover:text-alu-bronze">Proyectos</a>
+                <a href="#nosotros" onclick="toggleMobileMenu()" data-i18n="navAbout" class="py-2 border-b theme-border hover:text-alu-bronze">Nosotros</a>
+                <a href="#contacto" onclick="toggleMobileMenu()" data-i18n="navContact" class="py-2 hover:text-alu-bronze">Contacto</a>
+            </nav>
+            <div class="pt-2 flex items-center justify-between border-t theme-border">
+                <span data-i18n="mobileThemeLabelTitle" class="text-xs theme-text-muted">Apariencia visual</span>
+                <button onclick="toggleTheme()" class="inline-flex items-center gap-2 text-xs font-medium px-3 py-2 rounded-lg theme-surface border theme-border">
+                    <i data-lucide="sun-moon" class="w-4 h-4 text-alu-bronze"></i>
+                    <span id="mobile-theme-label">Modo Oscuro</span>
+                </button>
+            </div>
+            <a href="#contacto" onclick="toggleMobileMenu()" data-i18n="mobileCta" class="block w-full text-center bg-alu-bronze text-white text-sm uppercase tracking-wider font-semibold py-3.5 rounded-lg">
+                Cuéntanos tu idea
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION ASPIRACIONAL -->
+    <section id="inicio" class="relative min-h-[84vh] flex items-center bg-alu-dark overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img id="hero-img"
+                 src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85" 
+                 alt="Balconeras de gran formato y ventanales de carpintería con detalle de luz natural" 
+                 onerror="this.src='https://placehold.co/1920x1080/181A1D/9E7B56?text=BALCONERAS+Y+CARPINTERIA'"
+                 class="w-full h-full object-cover object-center opacity-55">
+            <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/65 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+            <div class="max-w-2xl space-y-6">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-alu-bronze/40 text-alu-bronze text-xs uppercase tracking-[0.18em] font-medium">
+                    <span class="w-1.5 h-1.5 rounded-full bg-alu-bronze"></span>
+                    <span data-i18n="heroBadge">Saga Familiar · Aluminio y Estructuras</span>
+                </div>
+                
+                <h1 class="font-editorial text-4xl sm:text-6xl font-semibold text-white leading-[1.1] tracking-tight">
+                    <span data-i18n="heroTitlePart1">Más luz, serenidad y diseño para</span> <span data-i18n="heroTitleHighlight" class="italic text-alu-bronze">elevar tu hogar.</span>
+                </h1>
+                
+                <p data-i18n="heroDesc" class="text-base sm:text-lg text-gray-200 font-light leading-relaxed max-w-xl">
+                    Asesoramos, diseñamos e instalamos ventanas, balconeras de gran formato, lucernarios cenitales y estructuras metálicas a medida. Aportamos luz natural, atenuación del ruido exterior y eficiencia energética en grandes casas, escuelas y edificios.
+                </p>
+
+                <div class="pt-4 flex flex-col sm:flex-row gap-4">
+                    <a href="#proyectos" class="inline-flex items-center justify-center gap-2.5 bg-alu-bronze hover:bg-alu-bronze-hover text-white font-semibold text-sm uppercase tracking-wider px-8 py-4 rounded-lg transition-all duration-300 shadow-lg">
+                        <span data-i18n="heroBtnPrimary">Ver proyectos reales</span>
+                        <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#contacto" class="inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white hover:text-alu-dark text-white backdrop-blur-sm border border-white/25 font-medium text-sm uppercase tracking-wider px-8 py-4 rounded-lg transition-all duration-300">
+                        <span data-i18n="heroBtnSecondary">Pedir asesoramiento</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4 SOLUCIONES PRINCIPALES (VISUALES Y CERCANAS) -->
+    <section id="soluciones" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="max-w-2xl mb-14">
+            <span data-i18n="solEyebrow" class="text-xs uppercase tracking-[0.22em] text-alu-bronze font-semibold">Diseño y eficiencia en cada espacio</span>
+            <h2 data-i18n="solHeading" class="font-editorial text-3xl sm:text-5xl font-semibold mt-2">Nuestras Soluciones</h2>
+            <p data-i18n="solSubheading" class="theme-text-muted mt-3 text-sm sm:text-base leading-relaxed">
+                Seleccionamos y configuramos cada solución a medida para transformar los espacios con mayor luminosidad, aislamiento acústico frente al entorno y ahorro energético.
+            </p>
+        </div>
+
+        <!-- Grid de 4 Grandes Bloques -->
+        <div id="solutions-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Renderizado dinámico mediante JS según idioma -->
+        </div>
+    </section>
+
+    <!-- PROYECTOS REALES ("SOLUCIONES QUE HEMOS HECHO") -->
+    <section id="proyectos" class="py-24 theme-surface border-y theme-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+                <div class="max-w-2xl">
+                    <span data-i18n="projEyebrow" class="text-xs uppercase tracking-[0.22em] text-alu-bronze font-semibold">Trayectoria Real</span>
+                    <h2 data-i18n="projHeading" class="font-editorial text-3xl sm:text-5xl font-semibold mt-2">Soluciones que hemos hecho</h2>
+                </div>
+                <p data-i18n="projSubheading" class="theme-text-muted text-sm max-w-md">
+                    Hemos trabajado en grandes casas, escuelas y edificios aportando luz, serenidad y confort térmico. Si una idea encaja contigo, la adaptamos a tu medida.
+                </p>
+            </div>
+
+            <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Renderizado dinámico mediante JS según idioma -->
+            </div>
+        </div>
+    </section>
+
+    <!-- NOSOTROS (SAGA FAMILIAR, EDIFICIOS, ESCUELAS Y GRANDES CASAS) -->
+    <section id="nosotros" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-6">
+                <div class="relative rounded-2xl overflow-hidden aspect-[4/3] shadow-lg bg-alu-dark">
+                    <img id="about-img"
+                         src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=85" 
+                         alt="Ventana con detalle de carpintería y luz natural en estancia serena" 
+                         onerror="this.src='https://placehold.co/800x600/181A1D/9E7B56?text=Ventana+y+Luz+Natural'"
+                         class="w-full h-full object-cover">
+                </div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-6">
+                <span data-i18n="aboutEyebrow" class="text-xs uppercase tracking-[0.22em] text-alu-bronze font-semibold">Saga familiar y trayectoria</span>
+                <h2 data-i18n="aboutHeading" class="font-editorial text-3xl sm:text-4xl font-semibold leading-tight">
+                    Generaciones dedicadas a elevar la calidad de vida a través de la arquitectura metálica.
+                </h2>
+                <p data-i18n="aboutBody" class="theme-text-muted text-sm sm:text-base leading-relaxed">
+                    Somos una saga familiar con décadas de experiencia asesorando, seleccionando e instalando soluciones de aluminio y estructuras metálicas en edificios, escuelas y grandes casas. Sabemos lo que transforma un espacio: más luz natural que abre los ambientes, una notable atenuación del ruido exterior que aporta serenidad y una eficiencia energética que hace que cada hogar sea más confortable y sostenible.
+                </p>
+                <blockquote data-i18n="aboutQuote" class="font-editorial italic text-base sm:text-lg border-l-2 border-alu-bronze pl-4 py-1 text-alu-bronze">
+                    «Una buena ventana o lucernario no solo enmarca la luz y el paisaje: devuelve tranquilidad al interior y eleva el bienestar cotidiano.»
+                </blockquote>
+                <p data-i18n="aboutBodyExtra" class="theme-text-muted text-sm sm:text-base leading-relaxed">
+                    Cada proyecto, desde una gran residencia familiar hasta un centro educativo o un edificio singular, recibe una atención cercana y rigurosa para que el diseño y el bienestar perduren año tras año.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                    <div class="theme-card p-4 rounded-xl border">
+                        <i data-lucide="sun" class="w-6 h-6 text-alu-bronze mb-2"></i>
+                        <h3 data-i18n="aboutPillar1Title" class="font-editorial font-semibold text-base">Luz y serenidad</h3>
+                        <p data-i18n="aboutPillar1Desc" class="theme-text-muted text-xs mt-1">Espacios más luminosos y con menor ruido del exterior.</p>
+                    </div>
+                    <div class="theme-card p-4 rounded-xl border">
+                        <i data-lucide="zap" class="w-6 h-6 text-alu-bronze mb-2"></i>
+                        <h3 data-i18n="aboutPillar2Title" class="font-editorial font-semibold text-base">Eficiencia energética</h3>
+                        <p data-i18n="aboutPillar2Desc" class="theme-text-muted text-xs mt-1">Mayor confort térmico todo el año y ahorro en el hogar.</p>
+                    </div>
+                    <div class="theme-card p-4 rounded-xl border">
+                        <i data-lucide="award" class="w-6 h-6 text-alu-bronze mb-2"></i>
+                        <h3 data-i18n="aboutPillar3Title" class="font-editorial font-semibold text-base">Saga y experiencia</h3>
+                        <p data-i18n="aboutPillar3Desc" class="theme-text-muted text-xs mt-1">Trayectoria en grandes casas, escuelas y edificios exigentes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULARIO DE CONTACTO DIRECTO Y AMABLE -->
+    <section id="contacto" class="py-24 theme-surface border-t theme-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Columna Cercana -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span data-i18n="contactEyebrow" class="text-xs uppercase tracking-[0.22em] text-alu-bronze font-semibold">Estamos aquí para ayudarte</span>
+                    <h2 data-i18n="contactHeading" class="font-editorial text-3xl sm:text-5xl font-semibold">Cuéntanos qué tienes en mente</h2>
+                    <p data-i18n="contactSubheading" class="theme-text-muted text-sm sm:text-base leading-relaxed">
+                        Tanto si estás pensando en mejorar la luz, la atenuación del ruido exterior y la eficiencia de tu casa como si proyectas una escuela, un edificio o una gran vivienda, escríbenos y te orientaremos sin compromiso.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-xl theme-card border flex items-center justify-center shrink-0 text-alu-bronze">
+                                <i data-lucide="phone-call" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p data-i18n="contactPhoneLabel" class="text-xs theme-text-muted">Llámanos directamente</p>
+                                <p class="font-semibold text-sm">+34 972 40 18 90</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-xl theme-card border flex items-center justify-center shrink-0 text-alu-bronze">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p data-i18n="contactEmailLabel" class="text-xs theme-text-muted">Escríbenos un correo</p>
+                                <p class="font-semibold text-sm">hola@arquitecturadelaluminio.es</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-xl theme-card border flex items-center justify-center shrink-0 text-alu-bronze">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p data-i18n="contactAddressLabel" class="text-xs theme-text-muted">Estudio y Atención</p>
+                                <p class="font-semibold text-sm">Girona y Costa Brava · Proyectos en todo el territorio</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario Limpio -->
+                <div class="lg:col-span-7 theme-card p-6 sm:p-10 rounded-2xl shadow-sm border">
+                    <form id="contact-form" onsubmit="handleFormSubmit(event)" novalidate class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="nombre" data-i18n="formNameLabel" class="block text-xs font-semibold uppercase tracking-wider mb-2">Tu nombre *</label>
+                                <input type="text" id="nombre" required placeholder="Ej. Laura Martínez"
+                                       class="w-full theme-input border rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-alu-bronze transition-colors">
+                                <p id="err-nombre" data-i18n="errName" class="hidden text-xs text-red-500 mt-1">Por favor, dinos tu nombre.</p>
+                            </div>
+                            <div>
+                                <label for="telefono" data-i18n="formPhoneLabel" class="block text-xs font-semibold uppercase tracking-wider mb-2">Teléfono *</label>
+                                <input type="tel" id="telefono" required placeholder="Ej. 600 123 456"
+                                       class="w-full theme-input border rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-alu-bronze transition-colors">
+                                <p id="err-telefono" data-i18n="errPhone" class="hidden text-xs text-red-500 mt-1">Introduce un teléfono de contacto.</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="email" data-i18n="formEmailLabel" class="block text-xs font-semibold uppercase tracking-wider mb-2">Correo electrónico *</label>
+                                <input type="email" id="email" required placeholder="tu@email.com"
+                                       class="w-full theme-input border rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-alu-bronze transition-colors">
+                                <p id="err-email" data-i18n="errEmail" class="hidden text-xs text-red-500 mt-1">Introduce un correo válido.</p>
+                            </div>
+                            <div>
+                                <label for="interes" data-i18n="formInterestLabel" class="block text-xs font-semibold uppercase tracking-wider mb-2">¿Qué tienes en mente?</label>
+                                <select id="interes" class="w-full theme-input border rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-alu-bronze transition-colors">
+                                    <!-- Opciones traducidas dinámicamente -->
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="mensaje" data-i18n="formMessageLabel" class="block text-xs font-semibold uppercase tracking-wider mb-2">Cuéntanos brevemente tu idea *</label>
+                            <textarea id="mensaje" rows="4" required placeholder="Ej. Queremos abrir el salón al jardín con un ventanal grande y mejorar el aislamiento..."
+                                      class="w-full theme-input border rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-alu-bronze transition-colors"></textarea>
+                            <p id="err-mensaje" data-i18n="errMessage" class="hidden text-xs text-red-500 mt-1">Cuéntanos un poco sobre lo que necesitas.</p>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <input type="checkbox" id="privacidad" required class="mt-1 rounded border-gray-400 text-alu-bronze focus:ring-alu-bronze">
+                            <label for="privacidad" data-i18n="formPrivacy" class="text-xs theme-text-muted leading-relaxed">
+                                Acepto la política de privacidad para que podáis poneros en contacto conmigo respecto a mi consulta.
+                            </label>
+                        </div>
+                        <p id="err-privacidad" data-i18n="errPrivacy" class="hidden text-xs text-red-500">Por favor, marca esta casilla para enviarnos tu consulta.</p>
+
+                        <button type="submit" class="w-full bg-alu-bronze hover:bg-alu-bronze-hover text-white font-semibold text-xs uppercase tracking-widest py-4 rounded-lg transition-all duration-300 shadow-md flex items-center justify-center gap-2">
+                            <span data-i18n="formSubmit">Enviar consulta sin compromiso</span>
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER MINIMALISTA -->
+    <footer class="bg-alu-dark text-gray-300 py-14 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 pb-10 border-b border-white/10">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 bg-alu-bronze text-alu-dark flex items-center justify-center rounded-lg font-display text-base font-bold">AA</div>
+                    <div>
+                        <span class="font-display text-base font-bold tracking-wider text-white block leading-none uppercase">Arquitectura del Aluminio</span>
+                        <span data-i18n="footerTagline" class="text-[10px] uppercase tracking-[0.2em] text-gray-400">Luz, Diseño y Estructura a Medida</span>
+                    </div>
+                </div>
+
+                <nav class="flex flex-wrap gap-6 text-xs uppercase tracking-wider text-gray-400">
+                    <a href="#soluciones" data-i18n="navSolutions" class="hover:text-white transition-colors">Soluciones</a>
+                    <a href="#proyectos" data-i18n="navProjects" class="hover:text-white transition-colors">Proyectos</a>
+                    <a href="#nosotros" data-i18n="navAbout" class="hover:text-white transition-colors">Nosotros</a>
+                    <a href="#contacto" data-i18n="navContact" class="hover:text-white transition-colors">Contacto</a>
+                </nav>
+
+                <div class="flex items-center gap-3">
+                    <a href="#inicio" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-alu-bronze hover:text-alu-dark flex items-center justify-center transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                    <a href="#inicio" aria-label="LinkedIn" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-alu-bronze hover:text-alu-dark flex items-center justify-center transition-colors"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+                <p data-i18n="footerCopyright">© 2026 ARQUITECTURA DEL ALUMINIO. Asesoramiento, diseño e instalación a medida.</p>
+                <div class="flex gap-6">
+                    <a href="#inicio" data-i18n="footerLegal" class="hover:text-gray-300">Aviso Legal</a>
+                    <a href="#inicio" data-i18n="footerPrivacy" class="hover:text-gray-300">Privacidad</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DE DETALLE LIMPIO (3 PUNTOS CLAVE DE VALOR) -->
+    <div id="solution-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="theme-card rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border relative">
+            
+            <button onclick="closeSolutionModal()" aria-label="Cerrar ventana" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full theme-surface hover:bg-alu-bronze hover:text-white flex items-center justify-center transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="grid grid-cols-1 md:grid-cols-12">
+                <div class="md:col-span-5 bg-alu-dark min-h-[240px]">
+                    <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+                </div>
+
+                <div class="md:col-span-7 p-6 sm:p-8 space-y-6">
+                    <div>
+                        <span id="modal-tag" class="text-xs uppercase tracking-widest text-alu-bronze font-semibold">Solución a Medida</span>
+                        <h3 id="modal-title" class="font-editorial text-2xl sm:text-3xl font-semibold mt-1">Título</h3>
+                        <p id="modal-desc" class="theme-text-muted text-sm mt-2.5 leading-relaxed">Descripción cercana.</p>
+                    </div>
+
+                    <!-- 3 Puntos Clave de Valor -->
+                    <div class="space-y-3 pt-1">
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="sun" class="w-5 h-5 text-alu-bronze shrink-0 mt-0.5"></i>
+                            <div>
+                                <h4 data-i18n="modalBenefit1Title" class="text-xs font-bold uppercase tracking-wider">Luz, Serenidad y Eficiencia</h4>
+                                <p id="modal-val-comfort" class="theme-text-muted text-xs mt-0.5">Aislamiento térmico y atenuación acústica frente al entorno.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="sparkles" class="w-5 h-5 text-alu-bronze shrink-0 mt-0.5"></i>
+                            <div>
+                                <h4 data-i18n="modalBenefit2Title" class="text-xs font-bold uppercase tracking-wider">Detalle y Estética Arquitectónica</h4>
+                                <p id="modal-val-design" class="theme-text-muted text-xs mt-0.5">Perfiles estilizados y acabados elegantes.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="ruler" class="w-5 h-5 text-alu-bronze shrink-0 mt-0.5"></i>
+                            <div>
+                                <h4 data-i18n="modalBenefit3Title" class="text-xs font-bold uppercase tracking-wider">A Medida de tu Proyecto</h4>
+                                <p id="modal-val-custom" class="theme-text-muted text-xs mt-0.5">Adaptado exactamente a tu vivienda o proyecto.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                        <button id="modal-cta-btn" class="flex-1 bg-alu-bronze hover:bg-alu-bronze-hover text-white text-xs uppercase tracking-wider font-semibold py-3.5 px-6 rounded-lg transition-colors flex items-center justify-center gap-2">
+                            <span data-i18n="modalCta">Pedir presupuesto para esto</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT DE INTERNACIONALIZACIÓN (6 IDIOMAS) E INTERACCIÓN -->
+    <script>
+        // 1. DICCIONARIO COMPLETO EN 6 IDIOMAS: ES, CA, FR, EN, DE, RU
+        const translations = {
+            es: {
+                code: 'ES',
+                brandSubtitle: 'Arquitectura en Aluminio & Estructuras',
+                heroImg: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85',
+                heroAlt: 'Balconeras de gran formato y ventanales con entrada de luz natural en residencia',
+                aboutImg: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=85',
+                aboutAlt: 'Ventana con detalle de carpintería y luz natural en estancia serena',
+                navSolutions: 'Soluciones',
+                navProjects: 'Proyectos',
+                navAbout: 'Saga Familiar',
+                navContact: 'Contacto',
+                navCta: 'Hablemos',
+                mobileCta: 'Cuéntanos tu idea',
+                mobileThemeLabelTitle: 'Apariencia visual',
+                darkModeText: 'Modo Oscuro',
+                lightModeText: 'Modo Claro',
+                heroBadge: 'Saga Familiar · Aluminio y Estructuras',
+                heroTitlePart1: 'Más luz, serenidad y diseño para',
+                heroTitleHighlight: 'elevar tu hogar.',
+                heroDesc: 'Asesoramos, diseñamos e instalamos ventanas, balconeras de gran formato, lucernarios cenitales y estructuras metálicas a medida. Aportamos luz natural, atenuación del ruido exterior y eficiencia energética en grandes casas, escuelas y edificios.',
+                heroBtnPrimary: 'Ver proyectos reales',
+                heroBtnSecondary: 'Pedir asesoramiento',
+                solEyebrow: 'Diseño y eficiencia en cada espacio',
+                solHeading: 'Nuestras Soluciones',
+                solSubheading: 'Seleccionamos y configuramos cada solución a medida para transformar los espacios con mayor luminosidad, aislamiento acústico frente al entorno y ahorro energético.',
+                btnDiscover: 'Descubrir más',
+                btnQuote: 'Pedir presupuesto',
+                projEyebrow: 'Trayectoria Real',
+                projHeading: 'Soluciones que hemos hecho',
+                projSubheading: 'Hemos trabajado en grandes casas, escuelas y edificios aportando luz, serenidad y confort térmico. Si una idea encaja contigo, la adaptamos a tu medida.',
+                btnWantThis: 'Quiero algo así',
+                aboutEyebrow: 'Saga familiar y trayectoria',
+                aboutHeading: 'Generaciones dedicadas a elevar la calidad de vida a través de la arquitectura metálica.',
+                aboutBody: 'Somos una saga familiar con décadas de experiencia asesorando, seleccionando e instalando soluciones de aluminio y estructuras metálicas en edificios, escuelas y grandes casas. Sabemos lo que transforma un espacio: más luz natural que abre los ambientes, una notable atenuación del ruido exterior que aporta serenidad y una eficiencia energética que hace que cada hogar sea más confortable y sostenible.',
+                aboutQuote: '«Una buena ventana o lucernario no solo enmarca la luz y el paisaje: devuelve tranquilidad al interior y eleva el bienestar cotidiano.»',
+                aboutBodyExtra: 'Cada proyecto, desde una gran residencia familiar hasta un centro educativo o un edificio singular, recibe una atención cercana y rigurosa para que el diseño y el bienestar perduren año tras año.',
+                aboutPillar1Title: 'Luz y serenidad',
+                aboutPillar1Desc: 'Espacios más luminosos y con menor ruido del exterior.',
+                aboutPillar2Title: 'Eficiencia energética',
+                aboutPillar2Desc: 'Mayor confort térmico todo el año y ahorro en el hogar.',
+                aboutPillar3Title: 'Saga y experiencia',
+                aboutPillar3Desc: 'Trayectoria en grandes casas, escuelas y edificios exigentes.',
+                contactEyebrow: 'Estamos aquí para ayudarte',
+                contactHeading: 'Cuéntanos qué tienes en mente',
+                contactSubheading: 'Tanto si estás pensando en mejorar la luz, la atenuación del ruido exterior y la eficiencia de tu casa como si proyectas una escuela, un edificio o una gran vivienda, escríbenos y te orientaremos sin compromiso.',
+                contactPhoneLabel: 'Llámanos directamente',
+                contactEmailLabel: 'Escríbenos un correo',
+                contactAddressLabel: 'Estudio y Atención',
+                formNameLabel: 'Tu nombre *',
+                formNamePlaceholder: 'Ej. Laura Martínez',
+                formPhoneLabel: 'Teléfono *',
+                formPhonePlaceholder: 'Ej. 600 123 456',
+                formEmailLabel: 'Correo electrónico *',
+                formEmailPlaceholder: 'tu@email.com',
+                formInterestLabel: '¿Qué tienes en mente?',
+                formMessageLabel: 'Cuéntanos brevemente tu idea *',
+                formMessagePlaceholder: 'Ej. Buscamos ventanas, balconeras o un lucernario con mayor luz y menos ruido exterior...',
+                formPrivacy: 'Acepto la política de privacidad para que podáis poneros en contacto conmigo respecto a mi consulta.',
+                formSubmit: 'Enviar consulta sin compromiso',
+                errName: 'Por favor, dinos tu nombre.',
+                errPhone: 'Introduce un teléfono de contacto.',
+                errEmail: 'Introduce un correo válido.',
+                errMessage: 'Cuéntanos un poco sobre lo que necesitas.',
+                errPrivacy: 'Por favor, marca esta casilla para enviarnos tu consulta.',
+                footerTagline: 'Luz, Serenidad y Eficiencia a Medida',
+                footerCopyright: '© 2026 ARQUITECTURA DEL ALUMINIO. Asesoramiento, diseño e instalación a medida.',
+                footerLegal: 'Aviso Legal',
+                footerPrivacy: 'Privacidad',
+                modalBenefit1Title: 'Luz, Serenidad y Eficiencia',
+                modalBenefit2Title: 'Detalle y Estética Arquitectónica',
+                modalBenefit3Title: 'A Medida de tu Proyecto',
+                modalCta: 'Pedir presupuesto para esto',
+                toastSelectedTitle: 'Idea seleccionada',
+                toastSelectedMsg: 'Completa tus datos abajo y te asesoraremos encantados.',
+                toastErrTitle: 'Faltan algunos datos',
+                toastErrMsg: 'Por favor, revisa los campos marcados en rojo.',
+                toastSentTitle: '¡Mensaje enviado!',
+                toastSentMsg: 'Gracias por escribirnos. Te contactaremos muy pronto.',
+                prefillTemplate: (idea) => `Hola, me ha encantado la idea de "${idea}" y me gustaría recibir orientación para mi proyecto.`,
+                interestOptions: [
+                    { value: 'ventanas', label: 'Ventanas y Aislamiento Acústico' },
+                    { value: 'balconeras', label: 'Balconeras Panorámicas y Eficiencia' },
+                    { value: 'lucernarios', label: 'Lucernarios Cenitales y Luz Natural' },
+                    { value: 'estructuras', label: 'Estructuras / Escuelas y Edificios' },
+                    { value: 'integral', label: 'Gran Casa o Proyecto Integral' }
+                ],
+                solutions: [
+                    {
+                        id: 'ventanas',
+                        tag: 'Detalle de Carpintería · Luz y Confort',
+                        title: 'Ventanas de Alta Eficiencia',
+                        shortDesc: 'Ventanas con detalle perimetral limpio y cierre preciso que multiplican la luz natural, atenúan el ruido exterior y mantienen el confort térmico.',
+                        comfort: 'Aislamiento térmico y atenuación acústica frente al entorno para mayor tranquilidad interior.',
+                        design: 'Remates y junquillos discretos con detalle de encuentro que estilizan cada hueco.',
+                        custom: 'Configuradas a medida en acabados sobrios y duraderos acordes a cada arquitectura.',
+                        image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=85'
+                    },
+                    {
+                        id: 'balconeras',
+                        tag: 'Gran Formato · Conexión y Eficiencia',
+                        title: 'Balconeras Panorámicas',
+                        shortDesc: 'Balconeras de hojas amplias y deslizamiento suave que abren el interior a terrazas y jardines, aportando claridad y menor ruido exterior.',
+                        comfort: 'Cierre estanco y aislamiento equilibrado frente a corrientes, temperatura y ruido del exterior.',
+                        design: 'Perfiles estilizados y detalle de umbrales integrados que amplían la continuidad visual.',
+                        custom: 'Adaptadas a las dimensiones, paso y estilo de cada vivienda o espacio.',
+                        image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85'
+                    },
+                    {
+                        id: 'lucernarios',
+                        tag: 'Luz Cenital · Claridad Arquitectónica',
+                        title: 'Lucernarios Cenitales',
+                        shortDesc: 'Lucernarios y cubiertas acristaladas con detalle de remate superior que llevan luz cenital uniforme a pasillos, escaleras, aulas y estancias interiores.',
+                        comfort: 'Aporte constante de claridad natural con control térmico y estanqueidad frente a la lluvia.',
+                        design: 'Encuentros limpios y remates perimetrales cuidados que realzan la geometría del techo.',
+                        custom: 'Dimensiones y configuraciones pensadas para cada cubierta, patio o estancia.',
+                        image: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=900&q=85'
+                    },
+                    {
+                        id: 'estructuras',
+                        tag: 'Casas Grandes, Escuelas y Edificios',
+                        title: 'Estructuras y Cerramientos a Medida',
+                        shortDesc: 'Soluciones estructurales, cerramientos, escaleras y elementos metálicos proyectados para grandes viviendas, centros escolares y edificios de uso intensivo.',
+                        comfort: 'Solidez, seguridad y comportamiento fiable a lo largo de los años con bajo mantenimiento.',
+                        design: 'Arquitectura metálica limpia y funcional que aporta amplitud y coherencia visual.',
+                        custom: 'Planificadas y ejecutadas según los requerimientos de cada obra o edificio.',
+                        image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=85'
+                    }
+                ],
+                projects: [
+                    {
+                        badge: 'Gran Vivienda · Balconeras y Ventanas',
+                        title: 'Más luz, serenidad y eficiencia en el hogar',
+                        desc: 'En esta gran casa abrimos las estancias principales al jardín con balconeras y ventanas con detalle cuidadoso, logrando mayor luz natural, menor ruido exterior y mejor eficiencia energética.',
+                        interestKey: 'balconeras',
+                        image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85'
+                    },
+                    {
+                        badge: 'Centro Escolar · Lucernarios y Aulas',
+                        title: 'Espacios luminosos y serenos para aprender',
+                        desc: 'Intervención orientada a mejorar la luminosidad natural, la atenuación del ruido exterior y el confort térmico en centros escolares, creando entornos más agradables y eficientes.',
+                        interestKey: 'lucernarios',
+                        image: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=900&q=85'
+                    },
+                    {
+                        badge: 'Edificio y Arquitectura · Detalle Constructivo',
+                        title: 'Claridad cenital y eficiencia en gran formato',
+                        desc: 'Soluciones de carpintería, lucernarios y estructura metálica aplicadas a edificios y espacios amplios, uniendo detalle arquitectónico, resistencia y eficiencia energética.',
+                        interestKey: 'estructuras',
+                        image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85'
+                    }
+                ]
+            },
+
+            ca: {
+                code: 'CA',
+                brandSubtitle: 'Arquitectura en Alumini & Estructures',
+                heroImg: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85',
+                heroAlt: 'Balconeres de gran format i finestrals amb entrada de llum natural en residència',
+                aboutImg: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=85',
+                aboutAlt: 'Finestra amb detall de fusteria i llum natural en una estança serena',
+                navSolutions: 'Solucions',
+                navProjects: 'Projectes',
+                navAbout: 'Nissaga Familiar',
+                navContact: 'Contacte',
+                navCta: 'Parlem-ne',
+                mobileCta: "Explica'ns la teva idea",
+                mobileThemeLabelTitle: 'Aparença visual',
+                darkModeText: 'Mode Fosc',
+                lightModeText: 'Mode Clar',
+                heroBadge: 'Nissaga Familiar · Alumini i Estructures',
+                heroTitlePart1: 'Més llum, serenitat i disseny per',
+                heroTitleHighlight: 'elevar la teva llar.',
+                heroDesc: 'Assesorem, dissenyem i instal·lem finestres, balconeres de gran format, lluernes zenitals i estructures metàl·liques a mida. Aportem llum natural, atenuació del soroll exterior i eficiència energètica en grans cases, escoles i edificis.',
+                heroBtnPrimary: 'Veure projectes reals',
+                heroBtnSecondary: 'Demanar assessorament',
+                solEyebrow: 'Disseny i eficiència en cada espai',
+                solHeading: 'Les Nostres Solucions',
+                solSubheading: 'Seleccionem i configurem cada solució a mida per transformar els espais amb més lluminositat, aïllament acústic respecte a l’entorn i estalvi energètic.',
+                btnDiscover: 'Descobrir més',
+                btnQuote: 'Demanar pressupost',
+                projEyebrow: 'Trajectòria Real',
+                projHeading: 'Solucions que hem fet',
+                projSubheading: 'Hem treballat en grans cases, escoles i edificis aportant llum, serenitat i confort tèrmic. Si una idea encaixa amb tu, l’adaptem a la teva mida.',
+                btnWantThis: 'Vull alguna cosa així',
+                aboutEyebrow: 'Nissaga familiar i trajectòria',
+                aboutHeading: 'Generacions dedicades a elevar la qualitat de vida a través de l’arquitectura metàl·lica.',
+                aboutBody: 'Som una nissaga familiar amb dècades d’experiència assessorant, seleccionant i instal·lant solucions d’alumini i estructures metàl·liques en edificis, escoles i grans cases. Sabem què transforma un espai: més llum natural que obre els ambients, una notable atenuació del soroll exterior que aporta serenitat i una eficiència energètica que fa que cada llar sigui més confortable i sostenible.',
+                aboutQuote: '«Una bona finestra o lluerna no només emmarca la llum i el paisatge: retorna tranquil·litat a l’interior i eleva el benestar quotidià.»',
+                aboutBodyExtra: 'Cada projecte, des d’una gran residència familiar fins a un centre educatiu o un edifici singular, rep una atenció propera i rigorosa perquè el disseny i el benestar perdurin any rere any.',
+                aboutPillar1Title: 'Llum i serenitat',
+                aboutPillar1Desc: 'Espais més lluminosos i amb menys soroll de l’exterior.',
+                aboutPillar2Title: 'Eficiència energètica',
+                aboutPillar2Desc: 'Més confort tèrmic tot l’any i estalvi a la llar.',
+                aboutPillar3Title: 'Nissaga i experiència',
+                aboutPillar3Desc: 'Trajectòria en grans cases, escoles i edificis exigents.',
+                contactEyebrow: 'Som aquí per ajudar-te',
+                contactHeading: "Explica'ns què tens al cap",
+                contactSubheading: 'Tant si penses a millorar la llum, l’atenuació del soroll exterior i l’eficiència de casa teva com si projectes una escola, un edifici o un gran habitatge, escriu-nos i t’orientarem sense compromís.',
+                contactPhoneLabel: 'Truca’ns directament',
+                contactEmailLabel: 'Escriu-nos un correu',
+                contactAddressLabel: 'Estudi i Atenció',
+                formNameLabel: 'El teu nom *',
+                formNamePlaceholder: 'Ex. Laura Martínez',
+                formPhoneLabel: 'Telèfon *',
+                formPhonePlaceholder: 'Ex. 600 123 456',
+                formEmailLabel: 'Correu electrònic *',
+                formEmailPlaceholder: 'tu@email.com',
+                formInterestLabel: 'Què tens al cap?',
+                formMessageLabel: "Explica'ns breument la teva idea *",
+                formMessagePlaceholder: 'Ex. Busquem finestres, balconeres o una lluerna amb més llum i menys soroll exterior...',
+                formPrivacy: 'Accepto la política de privacitat perquè us pugueu posar en contacte amb mi respecte a la meva consulta.',
+                formSubmit: 'Enviar consulta sense compromís',
+                errName: 'Si us plau, digues-nos el teu nom.',
+                errPhone: 'Introdueix un telèfon de contacte.',
+                errEmail: 'Introdueix un correu vàlid.',
+                errMessage: "Explica'ns una mica sobre el que necessites.",
+                errPrivacy: 'Si us plau, marca aquesta casella per enviar-nos la consulta.',
+                footerTagline: 'Llum, Serenitat i Eficiència a Mida',
+                footerCopyright: '© 2026 ARQUITECTURA DEL ALUMINIO. Assessorament, disseny i instal·lació a mida.',
+                footerLegal: 'Avís Legal',
+                footerPrivacy: 'Privacitat',
+                modalBenefit1Title: 'Llum, Serenitat i Eficiència',
+                modalBenefit2Title: 'Detall i Estètica Arquitectònica',
+                modalBenefit3Title: 'A Mida del teu Projecte',
+                modalCta: 'Demanar pressupost per a això',
+                toastSelectedTitle: 'Idea seleccionada',
+                toastSelectedMsg: 'Completa les teves dades a sota i t’assessorarem encantats.',
+                toastErrTitle: 'Falten algunes dades',
+                toastErrMsg: 'Si us plau, revisa els camps marcats en vermell.',
+                toastSentTitle: 'Missatge enviat!',
+                toastSentMsg: 'Gràcies per escriure’ns. Et contactarem molt aviat.',
+                prefillTemplate: (idea) => `Hola, m’ha encantat la idea de "${idea}" i m’agradaria rebre orientació per al meu projecte.`,
+                interestOptions: [
+                    { value: 'ventanas', label: 'Finestres i Aïllament Acústic' },
+                    { value: 'balconeras', label: 'Balconeres Panoràmiques i Eficiència' },
+                    { value: 'lucernarios', label: 'Lluernes Zenitals i Llum Natural' },
+                    { value: 'estructuras', label: 'Estructures / Escoles i Edificis' },
+                    { value: 'integral', label: 'Gran Casa o Projecte Integral' }
+                ],
+                solutions: [
+                    {
+                        id: 'ventanas',
+                        tag: 'Detall de Fusteria · Llum i Confort',
+                        title: 'Finestres d’Alta Eficiència',
+                        shortDesc: 'Finestres amb detall perimetral net i tancament precís que multipliquen la llum natural, atenuen el soroll exterior i mantenen el confort tèrmic.',
+                        comfort: 'Aïllament tèrmic i atenuació acústica respecte a l’entorn per a més tranquil·litat interior.',
+                        design: 'Remats i junquills discrets amb detall de trobada que estilitzen cada obertura.',
+                        custom: 'Configurades a mida en acabats sobris i duradors d’acord amb cada arquitectura.',
+                        image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=85'
+                    },
+                    {
+                        id: 'balconeras',
+                        tag: 'Gran Format · Connexió i Eficiència',
+                        title: 'Balconeres Panoràmiques',
+                        shortDesc: 'Balconeres de fulles àmplies i lliscament suau que obren l’interior a terrasses i jardins, aportant claredat i menys soroll exterior.',
+                        comfort: 'Tancament estanc i aïllament equilibrat davant corrents, temperatura i soroll exterior.',
+                        design: 'Perfils estilitzats i detall de llindars integrats que amplien la continuïtat visual.',
+                        custom: 'Adaptades a les dimensions, pas i estil de cada habitatge o espai.',
+                        image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85'
+                    },
+                    {
+                        id: 'lucernarios',
+                        tag: 'Llum Zenital · Claredat Arquitectònica',
+                        title: 'Lluernes Zenitals',
+                        shortDesc: 'Lluernes i cobertes envidrades amb detall de remat superior que porten llum zenital uniforme a passadissos, escales, aules i estances interiors.',
+                        comfort: 'Aportació constant de claredat natural amb control tèrmic i estanquitat davant la pluja.',
+                        design: 'Trobades netes i remats perimetrals cuidats que realcen la geometria del sostre.',
+                        custom: 'Dimensions i configuracions pensades per a cada coberta, pati o estança.',
+                        image: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=900&q=85'
+                    },
+                    {
+                        id: 'estructuras',
+                        tag: 'Cases Grans, Escoles i Edificis',
+                        title: 'Estructures i Tancaments a Mida',
+                        shortDesc: 'Solucions estructurals, tancaments, escales i elements metàl·lics projectats per a grans habitatges, centres escolars i edificis d’ús intensiu.',
+                        comfort: 'Solidesa, seguretat i comportament fiable al llarg dels anys amb poc manteniment.',
+                        design: 'Arquitectura metàl·lica neta i funcional que aporta amplitud i coherència visual.',
+                        custom: 'Planificades i executades segons els requeriments de cada obra o edifici.',
+                        image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=85'
+                    }
+                ],
+                projects: [
+                    {
+                        badge: 'Gran Habitatge · Balconeres i Finestres',
+                        title: 'Més llum, serenitat i eficiència a la llar',
+                        desc: 'En aquesta gran casa vam obrir les estances principals al jardí amb balconeres i finestres amb detall acurat, aconseguint més llum natural, menys soroll exterior i millor eficiència energètica.',
+                        interestKey: 'balconeras',
+                        image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85'
+                    },
+                    {
+                        badge: 'Centre Escolar · Lluernes i Aules',
+                        title: 'Espais lluminosos i serens per aprendre',
+                        desc: 'Intervenció orientada a millorar la lluminositat natural, l’atenuació del soroll exterior i el confort tèrmic en centres escolars, creant entorns més agradables i eficients.',
+                        interestKey: 'lucernarios',
+                        image: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=900&q=85'
+                    },
+                    {
+                        badge: 'Edifici i Arquitectura · Detall Constructiu',
+                        title: 'Claredat zenital i eficiència en gran format',
+                        desc: 'Solucions de fusteria, lluernes i estructura metàl·lica aplicades a edificis i espais amplis, unint detall arquitectònic, resistència i eficiència energètica.',
+                        interestKey: 'estructuras',
+                        image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85'
+                    }
+                ]
+            },
+
+            fr: {
+                code: 'FR',
+                brandSubtitle: 'Architecture Aluminium & Structures',
+                heroImg: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85',
+                heroAlt: 'Portes-fenêtres grand format et menuiseries avec apport de lumière naturelle',
+                aboutImg: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=85',
+                aboutAlt: 'Fenêtre avec détail de menuiserie et lumière naturelle dans une pièce sereine',
+                navSolutions: 'Solutions',
+                navProjects: 'Projets',
+                navAbout: 'Saga Familiale',
+                navContact: 'Contact',
+                navCta: 'Parlons-en',
+                mobileCta: 'Parlez-nous de votre idée',
+                mobileThemeLabelTitle: 'Apparence visuelle',
+                darkModeText: 'Mode Sombre',
+                lightModeText: 'Mode Clair',
+                heroBadge: 'Saga Familiale · Aluminium et Structures',
+                heroTitlePart1: 'Plus de lumière, de sérénité et de design pour',
+                heroTitleHighlight: 'sublimer votre habitat.',
+                heroDesc: 'Nous conseillons, concevons et installons des fenêtres, portes-fenêtres grand format, puits de lumière zénithaux et structures métalliques sur mesure. Nous apportons lumière naturelle, atténuation des bruits extérieurs et efficacité énergétique aux grandes maisons, écoles et bâtiments.',
+                heroBtnPrimary: 'Voir nos réalisations',
+                heroBtnSecondary: 'Demander conseil',
+                solEyebrow: 'Design et efficacité dans chaque espace',
+                solHeading: 'Nos Solutions',
+                solSubheading: 'Nous sélectionnons et configurons chaque solution sur mesure pour transformer les espaces avec davantage de lumière, d’isolation acoustique face à l’environnement et d’économie d’énergie.',
+                btnDiscover: 'En savoir plus',
+                btnQuote: 'Demander un devis',
+                projEyebrow: 'Expérience Réelle',
+                projHeading: 'Solutions que nous avons réalisées',
+                projSubheading: 'Nous sommes intervenus sur de grandes maisons, des écoles et des bâtiments en apportant lumière, sérénité et confort thermique. Si une idée vous correspond, nous l’adaptons.',
+                btnWantThis: 'Je veux quelque chose comme ça',
+                aboutEyebrow: 'Saga familiale et parcours',
+                aboutHeading: 'Plusieurs générations dédiées à la qualité de vie par l’architecture métallique.',
+                aboutBody: 'Nous sommes une saga familiale forte de décennies d’expérience dans le conseil, la sélection et l’installation de solutions en aluminium et structures métalliques pour des bâtiments, écoles et grandes maisons. Nous savons ce qui transforme un lieu : une lumière naturelle généreuse, une nette atténuation des bruits extérieurs apportant de la sérénité et une efficacité énergétique durable.',
+                aboutQuote: '« Une fenêtre ou un puits de lumière soigné ne se contente pas d’encadrer la lumière : il offre de la tranquillité à l’intérieur et rehausse le confort quotidien. »',
+                aboutBodyExtra: 'Chaque projet, d’une grande demeure familiale à un établissement scolaire ou un bâtiment singulier, bénéficie d’un suivi attentif pour un confort durable.',
+                aboutPillar1Title: 'Lumière et sérénité',
+                aboutPillar1Desc: 'Des espaces plus lumineux et moins exposés aux bruits extérieurs.',
+                aboutPillar2Title: 'Efficacité énergétique',
+                aboutPillar2Desc: 'Confort thermique toute l’année et économies au quotidien.',
+                aboutPillar3Title: 'Saga et expérience',
+                aboutPillar3Desc: 'Parcours éprouvé dans grandes maisons, écoles et bâtiments.',
+                contactEyebrow: 'Nous sommes là pour vous aider',
+                contactHeading: 'Parlez-nous de votre projet',
+                contactSubheading: 'Que vous souhaitiez améliorer la lumière, l’atténuation du bruit extérieur et l’efficacité de votre maison ou concevoir une école, un bâtiment ou une grande propriété, écrivez-nous sans engagement.',
+                contactPhoneLabel: 'Appelez-nous directement',
+                contactEmailLabel: 'Écrivez-nous un e-mail',
+                contactAddressLabel: 'Conseil & Projets',
+                formNameLabel: 'Votre nom *',
+                formNamePlaceholder: 'Ex. Claire Laurent',
+                formPhoneLabel: 'Téléphone *',
+                formPhonePlaceholder: 'Ex. +33 6 12 34 56 78',
+                formEmailLabel: 'Adresse e-mail *',
+                formEmailPlaceholder: 'vous@email.com',
+                formInterestLabel: 'Votre projet concerne ?',
+                formMessageLabel: 'Décrivez brièvement votre idée *',
+                formMessagePlaceholder: 'Ex. Fenêtres, portes-fenêtres ou puits de lumière avec plus de clarté et moins de bruit extérieur...',
+                formPrivacy: 'J’accepte la politique de confidentialité afin que vous puissiez me recontacter au sujet de ma demande.',
+                formSubmit: 'Envoyer ma demande sans engagement',
+                errName: 'Veuillez indiquer votre nom.',
+                errPhone: 'Veuillez saisir un numéro de téléphone.',
+                errEmail: 'Veuillez saisir une adresse e-mail valide.',
+                errMessage: 'Décrivez brièvement votre besoin.',
+                errPrivacy: 'Veuillez cocher cette case pour envoyer votre demande.',
+                footerTagline: 'Lumière, Sérénité et Efficacité sur Mesure',
+                footerCopyright: '© 2026 ARQUITECTURA DEL ALUMINIO. Conseil, conception et installation sur mesure.',
+                footerLegal: 'Mentions légales',
+                footerPrivacy: 'Confidentialité',
+                modalBenefit1Title: 'Lumière, Sérénité et Efficacité',
+                modalBenefit2Title: 'Détail et Design Architectural',
+                modalBenefit3Title: 'Sur Mesure pour Votre Projet',
+                modalCta: 'Demander un devis pour ceci',
+                toastSelectedTitle: 'Idée sélectionnée',
+                toastSelectedMsg: 'Complétez vos coordonnées ci-dessous pour recevoir notre conseil.',
+                toastErrTitle: 'Informations manquantes',
+                toastErrMsg: 'Veuillez vérifier les champs indiqués en rouge.',
+                toastSentTitle: 'Message envoyé !',
+                toastSentMsg: 'Merci pour votre message. Nous vous répondrons très rapidement.',
+                prefillTemplate: (idea) => `Bonjour, j’ai beaucoup aimé l’idée « ${idea} » et j’aimerais être conseillé pour mon projet.`,
+                interestOptions: [
+                    { value: 'ventanas', label: 'Fenêtres et Isolation Acoustique' },
+                    { value: 'balconeras', label: 'Portes-Fenêtres Panoramiques et Efficacité' },
+                    { value: 'lucernarios', label: 'Puits de Lumière Zénithaux et Clarté' },
+                    { value: 'estructuras', label: 'Structures / Écoles et Bâtiments' },
+                    { value: 'integral', label: 'Grande Maison ou Projet Global' }
+                ],
+                solutions: [
+                    {
+                        id: 'ventanas',
+                        tag: 'Détail de Menuiserie · Lumière et Confort',
+                        title: 'Fenêtres Haute Efficacité',
+                        shortDesc: 'Des fenêtres au détail périmétrique soigné et à fermeture précise qui multiplient la lumière naturelle, atténuent les bruits extérieurs et préservent le confort thermique.',
+                        comfort: 'Isolation thermique et atténuation acoustique face à l’environnement pour plus de tranquillité.',
+                        design: 'Parcloses et finitions discrètes avec détail d’assemblage mettant en valeur chaque baie.',
+                        custom: 'Configurées sur mesure dans des finitions sobres et durables adaptées à l’architecture.',
+                        image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=85'
+                    },
+                    {
+                        id: 'balconeras',
+                        tag: 'Grand Format · Ouverture et Efficacité',
+                        title: 'Portes-Fenêtres Panoramiques',
+                        shortDesc: 'Des portes-fenêtres à larges vantaux et coulissement fluide ouvrant l’intérieur sur terrasses et jardins, avec plus de clarté et moins de bruit extérieur.',
+                        comfort: 'Étanchéité performante et isolation équilibrée face aux variations climatiques et bruits extérieurs.',
+                        design: 'Profilés élancés et détail de seuil intégré prolongeant la continuité visuelle.',
+                        custom: 'Adaptées aux dimensions, au passage et au style de chaque habitation ou espace.',
+                        image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85'
+                    },
+                    {
+                        id: 'lucernarios',
+                        tag: 'Lumière Zénithale · Clarté Architecturale',
+                        title: 'Puits de Lumière Zénithaux',
+                        shortDesc: 'Des puits de lumière et verrières avec détail de raccord supérieur diffusant une clarté zénithale homogène vers circulations, escaliers, salles et pièces.',
+                        comfort: 'Apport constant de lumière naturelle avec régulation thermique et étanchéité à la pluie.',
+                        design: 'Raccords nets et finitions périphériques soignées soulignant la géométrie du plafond.',
+                        custom: 'Dimensions et configurations pensées pour chaque toiture, patio ou volume.',
+                        image: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=900&q=85'
+                    },
+                    {
+                        id: 'estructuras',
+                        tag: 'Grandes Maisons, Écoles et Bâtiments',
+                        title: 'Structures et Fermetures sur Mesure',
+                        shortDesc: 'Solutions structurelles, fermetures, escaliers et ouvrages métalliques conçus pour grandes maisons, écoles et bâtiments à usage intensif.',
+                        comfort: 'Solidité, sécurité et fiabilité dans le temps avec un entretien réduit.',
+                        design: 'Architecture métallique sobre et fonctionnelle apportant clarté et cohérence.',
+                        custom: 'Planifiés et posés selon les exigences de chaque chantier ou bâtiment.',
+                        image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=85'
+                    }
+                ],
+                projects: [
+                    {
+                        badge: 'Grande Demeure · Portes-Fenêtres et Fenêtres',
+                        title: 'Plus de lumière, de sérénité et d’efficacité à la maison',
+                        desc: 'Dans cette grande maison, nous avons ouvert les pièces de vie sur le jardin avec des portes-fenêtres et fenêtres au détail soigné, offrant plus de lumière, moins de bruit extérieur et une meilleure efficacité énergétique.',
+                        interestKey: 'balconeras',
+                        image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85'
+                    },
+                    {
+                        badge: 'Établissement Scolaire · Puits de Lumière et Salles',
+                        title: 'Des espaces lumineux et sereins pour apprendre',
+                        desc: 'Intervention visant à renforcer l’éclairage naturel, l’atténuation du bruit extérieur et le confort thermique dans des établissements scolaires, pour un cadre plus agréable et efficace.',
+                        interestKey: 'lucernarios',
+                        image: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=900&q=85'
+                    },
+                    {
+                        badge: 'Bâtiment & Architecture · Détail Constructif',
+                        title: 'Clarté zénithale et efficacité à grande échelle',
+                        desc: 'Solutions de menuiserie, puits de lumière et structures métalliques dédiées aux bâtiments et vastes espaces, alliant détail architectural, résistance et efficacité énergétique.',
+                        interestKey: 'estructuras',
+                        image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85'
+                    }
+                ]
+            },
+
+            en: {
+                code: 'EN',
+                brandSubtitle: 'Aluminium Architecture & Structures',
+                heroImg: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85',
+                heroAlt: 'Large balcony doors and framed windows with natural daylight in a residence',
+                aboutImg: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=85',
+                aboutAlt: 'Window with joinery detail and natural daylight in a serene room',
+                navSolutions: 'Solutions',
+                navProjects: 'Projects',
+                navAbout: 'Family Legacy',
+                navContact: 'Contact',
+                navCta: "Let's Talk",
+                mobileCta: 'Tell us your idea',
+                mobileThemeLabelTitle: 'Visual appearance',
+                darkModeText: 'Dark Mode',
+                lightModeText: 'Light Mode',
+                heroBadge: 'Family Legacy · Aluminium & Structures',
+                heroTitlePart1: 'More light, serenity and design to',
+                heroTitleHighlight: 'elevate your home.',
+                heroDesc: 'We advise on, design and install windows, large balcony doors, overhead skylights and bespoke metal structures. Bringing natural daylight, exterior noise attenuation and energy efficiency to large homes, schools and buildings.',
+                heroBtnPrimary: 'Explore real projects',
+                heroBtnSecondary: 'Get expert advice',
+                solEyebrow: 'Design and efficiency in every space',
+                solHeading: 'Our Solutions',
+                solSubheading: 'We select and tailor each solution to transform spaces with greater daylight, acoustic insulation against surroundings and energy efficiency.',
+                btnDiscover: 'Discover more',
+                btnQuote: 'Request a quote',
+                projEyebrow: 'Proven Track Record',
+                projHeading: 'Solutions we have built',
+                projSubheading: 'We have worked across large homes, schools and buildings bringing light, serenity and thermal comfort. If an idea fits your space, we tailor it to you.',
+                btnWantThis: 'I want something like this',
+                aboutEyebrow: 'Family legacy and track record',
+                aboutHeading: 'Generations dedicated to elevating quality of life through architectural metalwork.',
+                aboutBody: 'We are a family legacy with decades of experience advising on, selecting and installing aluminium systems and metal structures for buildings, schools and large homes. We know what transforms a space: generous natural light, noticeable attenuation of outside noise that brings serenity and energy efficiency that makes every home more comfortable and sustainable.',
+                aboutQuote: '“A well-crafted window or skylight does more than frame light and view: it brings calm indoors and elevates daily well-being.”',
+                aboutBodyExtra: 'Every project—from a large family residence to a school or landmark building—receives close, careful attention so design and well-being last year after year.',
+                aboutPillar1Title: 'Light & serenity',
+                aboutPillar1Desc: 'Brighter spaces with reduced exterior noise.',
+                aboutPillar2Title: 'Energy efficiency',
+                aboutPillar2Desc: 'Year-round thermal comfort and lower household energy use.',
+                aboutPillar3Title: 'Legacy & experience',
+                aboutPillar3Desc: 'Track record in large homes, schools and demanding buildings.',
+                contactEyebrow: 'We are here to help',
+                contactHeading: 'Tell us what you have in mind',
+                contactSubheading: 'Whether you want to improve natural light, exterior noise attenuation and efficiency at home or are planning a school, building or large residence, write to us for no-obligation guidance.',
+                contactPhoneLabel: 'Call us directly',
+                contactEmailLabel: 'Send us an email',
+                contactAddressLabel: 'Advisory & Projects',
+                formNameLabel: 'Your name *',
+                formNamePlaceholder: 'e.g. Sarah Jenkins',
+                formPhoneLabel: 'Phone *',
+                formPhonePlaceholder: 'e.g. +44 7700 900077',
+                formEmailLabel: 'Email address *',
+                formEmailPlaceholder: 'you@email.com',
+                formInterestLabel: 'What are you interested in?',
+                formMessageLabel: 'Briefly tell us about your idea *',
+                formMessagePlaceholder: 'e.g. Windows, balcony doors or a skylight with more light and less outside noise...',
+                formPrivacy: 'I accept the privacy policy so you can contact me regarding my inquiry.',
+                formSubmit: 'Send inquiry with no obligation',
+                errName: 'Please enter your name.',
+                errPhone: 'Please enter a contact phone number.',
+                errEmail: 'Please enter a valid email address.',
+                errMessage: 'Please tell us a little about what you need.',
+                errPrivacy: 'Please check this box to send your inquiry.',
+                footerTagline: 'Bespoke Light, Serenity & Efficiency',
+                footerCopyright: '© 2026 ARQUITECTURA DEL ALUMINIO. Bespoke advisory, design and installation.',
+                footerLegal: 'Legal Notice',
+                footerPrivacy: 'Privacy',
+                modalBenefit1Title: 'Light, Serenity & Efficiency',
+                modalBenefit2Title: 'Architectural Detail & Design',
+                modalBenefit3Title: 'Tailored to Your Project',
+                modalCta: 'Request a quote for this',
+                toastSelectedTitle: 'Idea selected',
+                toastSelectedMsg: 'Fill in your details below and we will gladly advise you.',
+                toastErrTitle: 'Missing details',
+                toastErrMsg: 'Please review the fields highlighted in red.',
+                toastSentTitle: 'Message sent!',
+                toastSentMsg: 'Thank you for reaching out. We will contact you shortly.',
+                prefillTemplate: (idea) => `Hello, I loved the "${idea}" idea and would love some guidance for my project.`,
+                interestOptions: [
+                    { value: 'ventanas', label: 'Windows & Acoustic Insulation' },
+                    { value: 'balconeras', label: 'Panoramic Balcony Doors & Efficiency' },
+                    { value: 'lucernarios', label: 'Overhead Skylights & Natural Light' },
+                    { value: 'estructuras', label: 'Structures / Schools & Buildings' },
+                    { value: 'integral', label: 'Large Home or Full Project' }
+                ],
+                solutions: [
+                    {
+                        id: 'ventanas',
+                        tag: 'Joinery Detail · Light & Comfort',
+                        title: 'High-Efficiency Windows',
+                        shortDesc: 'Windows with clean perimeter detailing and accurate closure that multiply natural light, attenuate outside noise and preserve thermal comfort.',
+                        comfort: 'Thermal insulation and noise attenuation against surroundings for greater interior calm.',
+                        design: 'Discreet glazing beads and junction details that refine every opening.',
+                        custom: 'Configured to measure in understated, durable finishes suited to your architecture.',
+                        image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=85'
+                    },
+                    {
+                        id: 'balconeras',
+                        tag: 'Large Format · Connection & Efficiency',
+                        title: 'Panoramic Balcony Doors',
+                        shortDesc: 'Wide-leaf balcony doors with smooth gliding that open interiors to terraces and gardens, bringing clarity and reduced outside noise.',
+                        comfort: 'Weather-tight sealing and balanced insulation against drafts, temperature and outdoor noise.',
+                        design: 'Slim profiles and flush threshold details extending visual continuity.',
+                        custom: 'Adapted to the dimensions, passage and style of each home or space.',
+                        image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85'
+                    },
+                    {
+                        id: 'lucernarios',
+                        tag: 'Overhead Light · Architectural Clarity',
+                        title: 'Overhead Skylights',
+                        shortDesc: 'Skylights and glazed roof openings with refined perimeter trim bringing even overhead daylight to corridors, stairs, classrooms and interior rooms.',
+                        comfort: 'Steady natural daylight with thermal control and rain-tight protection.',
+                        design: 'Clean junctions and carefully finished edges highlighting ceiling geometry.',
+                        custom: 'Dimensions and setups planned for each roof, courtyard or room.',
+                        image: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=900&q=85'
+                    },
+                    {
+                        id: 'estructuras',
+                        tag: 'Large Homes, Schools & Buildings',
+                        title: 'Custom Structures & Enclosures',
+                        shortDesc: 'Structural solutions, enclosures, staircases and metalwork planned for large homes, schools and high-use buildings.',
+                        comfort: 'Strength, safety and dependable performance over time with low maintenance.',
+                        design: 'Clean, functional metal architecture bringing openness and visual cohesion.',
+                        custom: 'Planned and installed around the exact requirements of each site or building.',
+                        image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=85'
+                    }
+                ],
+                projects: [
+                    {
+                        badge: 'Large Residence · Balcony Doors & Windows',
+                        title: 'More light, serenity and efficiency at home',
+                        desc: 'In this large home we opened main living spaces to the garden with carefully detailed balcony doors and windows, achieving greater natural light, less outside noise and better energy efficiency.',
+                        interestKey: 'balconeras',
+                        image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85'
+                    },
+                    {
+                        badge: 'Educational Facility · Skylights & Rooms',
+                        title: 'Bright, serene spaces for learning',
+                        desc: 'Work focused on improving natural daylight, exterior noise attenuation and thermal comfort in school spaces, creating more pleasant and efficient daily environments.',
+                        interestKey: 'lucernarios',
+                        image: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=900&q=85'
+                    },
+                    {
+                        badge: 'Building & Architecture · Constructive Detail',
+                        title: 'Overhead clarity and efficiency at scale',
+                        desc: 'Joinery, skylight and structural metal solutions for buildings and spacious properties, uniting architectural detail, durability and long-term energy efficiency.',
+                        interestKey: 'estructuras',
+                        image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85'
+                    }
+                ]
+            },
+
+            de: {
+                code: 'DE',
+                brandSubtitle: 'Aluminium-Architektur & Strukturen',
+                heroImg: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85',
+                heroAlt: 'Großformatige Balkontüren und Fenster mit Tageslicht in einem Wohnhaus',
+                aboutImg: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=85',
+                aboutAlt: 'Fenster mit Detailausführung und Tageslicht in einem ruhigen Raum',
+                navSolutions: 'Lösungen',
+                navProjects: 'Projekte',
+                navAbout: 'Familientradition',
+                navContact: 'Kontakt',
+                navCta: 'Gespräch starten',
+                mobileCta: 'Erzählen Sie uns Ihre Idee',
+                mobileThemeLabelTitle: 'Erscheinungsbild',
+                darkModeText: 'Dunkelmodus',
+                lightModeText: 'Hellmodus',
+                heroBadge: 'Familientradition · Aluminium & Strukturen',
+                heroTitlePart1: 'Mehr Licht, Gelassenheit und Design, um',
+                heroTitleHighlight: 'Ihr Zuhause aufzuwerten.',
+                heroDesc: 'Wir beraten, planen und montieren Fenster, großformatige Balkontüren, Oberlichter und maßgefertigte Metallstrukturen – für mehr Tageslicht, Dämpfung von Außenlärm und Energieeffizienz in großen Häusern, Schulen und Gebäuden.',
+                heroBtnPrimary: 'Echte Projekte ansehen',
+                heroBtnSecondary: 'Beratung anfragen',
+                solEyebrow: 'Design und Effizienz in jedem Raum',
+                solHeading: 'Unsere Lösungen',
+                solSubheading: 'Wir wählen jede Lösung individuell aus und passen sie an, um Räume mit mehr Tageslicht, Schalldämmung zur Umgebung und Energieeffizienz zu verwandeln.',
+                btnDiscover: 'Mehr entdecken',
+                btnQuote: 'Angebot anfordern',
+                projEyebrow: 'Gewachsene Erfahrung',
+                projHeading: 'Lösungen, die wir realisiert haben',
+                projSubheading: 'Wir haben in großen Häusern, Schulen und Gebäuden für Licht, Gelassenheit und thermischen Komfort gesorgt. Wenn eine Idee passt, stimmen wir sie auf Ihr Vorhaben ab.',
+                btnWantThis: 'So etwas möchte ich auch',
+                aboutEyebrow: 'Familientradition und Erfahrung',
+                aboutHeading: 'Generationen im Dienst von Lebensqualität durch Metallarchitektur.',
+                aboutBody: 'Wir sind eine Familientradition mit jahrzehntelanger Erfahrung in Beratung, Auswahl und Montage von Aluminiumlösungen und Metallstrukturen für Gebäude, Schulen und große Häuser. Wir wissen, was Räume verändert: mehr Tageslicht, spürbare Dämpfung von Außenlärm für mehr Gelassenheit und Energieeffizienz für ein komfortables, nachhaltiges Zuhause.',
+                aboutQuote: '„Ein sorgfältig geplantes Fenster oder Oberlicht rahmt nicht nur Licht und Ausblick: Es schenkt Ruhe im Raum und steigert das tägliche Wohlbefinden.“',
+                aboutBodyExtra: 'Jedes Projekt – vom großen Wohnhaus über Schulen bis zum Gebäude – begleiten wir aufmerksam, damit Gestaltung und Wohnqualität dauerhaft bleiben.',
+                aboutPillar1Title: 'Licht & Gelassenheit',
+                aboutPillar1Desc: 'Hellere Räume mit geringerer Beeinträchtigung durch Außenlärm.',
+                aboutPillar2Title: 'Energieeffizienz',
+                aboutPillar2Desc: 'Ganzjähriger Wärmekomfort und weniger Energieverbrauch.',
+                aboutPillar3Title: 'Tradition & Erfahrung',
+                aboutPillar3Desc: 'Erfahrung in großen Häusern, Schulen und Gebäuden.',
+                contactEyebrow: 'Wir sind für Sie da',
+                contactHeading: 'Erzählen Sie uns von Ihrem Vorhaben',
+                contactSubheading: 'Ob Sie Licht, Dämpfung von Außenlärm und Effizienz Ihres Zuhauses verbessern oder eine Schule, ein Gebäude oder ein großes Haus planen – schreiben Sie uns unverbindlich.',
+                contactPhoneLabel: 'Rufen Sie uns direkt an',
+                contactEmailLabel: 'Schreiben Sie uns eine E-Mail',
+                contactAddressLabel: 'Beratung & Projekte',
+                formNameLabel: 'Ihr Name *',
+                formNamePlaceholder: 'z. B. Lukas Weber',
+                formPhoneLabel: 'Telefon *',
+                formPhonePlaceholder: 'z. B. +49 170 1234567',
+                formEmailLabel: 'E-Mail-Adresse *',
+                formEmailPlaceholder: 'sie@email.de',
+                formInterestLabel: 'Wofür interessieren Sie sich?',
+                formMessageLabel: 'Beschreiben Sie kurz Ihre Idee *',
+                formMessagePlaceholder: 'z. B. Fenster, Balkontüren oder ein Oberlicht mit mehr Licht und weniger Außenlärm...',
+                formPrivacy: 'Ich akzeptiere die Datenschutzerklärung, damit Sie mich bezüglich meiner Anfrage kontaktieren können.',
+                formSubmit: 'Unverbindlich anfragen',
+                errName: 'Bitte geben Sie Ihren Namen ein.',
+                errPhone: 'Bitte geben Sie eine Telefonnummer ein.',
+                errEmail: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+                errMessage: 'Bitte beschreiben Sie kurz Ihr Anliegen.',
+                errPrivacy: 'Bitte aktivieren Sie dieses Feld zum Senden.',
+                footerTagline: 'Licht, Gelassenheit & Effizienz nach Maß',
+                footerCopyright: '© 2026 ARQUITECTURA DEL ALUMINIO. Beratung, Planung und Montage nach Maß.',
+                footerLegal: 'Impressum',
+                footerPrivacy: 'Datenschutz',
+                modalBenefit1Title: 'Licht, Gelassenheit & Effizienz',
+                modalBenefit2Title: 'Architektonisches Detail & Design',
+                modalBenefit3Title: 'Abgestimmt auf Ihr Projekt',
+                modalCta: 'Angebot hierfür anfordern',
+                toastSelectedTitle: 'Idee ausgewählt',
+                toastSelectedMsg: 'Füllen Sie unten Ihre Daten aus – wir beraten Sie gerne.',
+                toastErrTitle: 'Fehlende Angaben',
+                toastErrMsg: 'Bitte prüfen Sie die rot markierten Felder.',
+                toastSentTitle: 'Nachricht gesendet!',
+                toastSentMsg: 'Vielen Dank für Ihre Anfrage. Wir melden uns in Kürze.',
+                prefillTemplate: (idea) => `Hallo, die Idee „${idea}“ gefällt mir sehr gut und ich wünsche mir eine Beratung für mein Projekt.`,
+                interestOptions: [
+                    { value: 'ventanas', label: 'Fenster & Schalldämmung' },
+                    { value: 'balconeras', label: 'Panorama-Balkontüren & Effizienz' },
+                    { value: 'lucernarios', label: 'Oberlichter & Tageslicht' },
+                    { value: 'estructuras', label: 'Strukturen / Schulen & Gebäude' },
+                    { value: 'integral', label: 'Großes Haus oder Gesamtprojekt' }
+                ],
+                solutions: [
+                    {
+                        id: 'ventanas',
+                        tag: 'Konstruktionsdetail · Licht & Komfort',
+                        title: 'Hocheffiziente Fenster',
+                        shortDesc: 'Fenster mit sauberem Randdetail und präzisem Verschluss, die Tageslicht mehren, Außenlärm dämpfen und thermischen Komfort erhalten.',
+                        comfort: 'Wärmedämmung und Schalldämpfung zur Umgebung für mehr Ruhe im Inneren.',
+                        design: 'Dezente Glasleisten und Anschlussdetails, die jede Öffnung präzise einfassen.',
+                        custom: 'Nach Maß abgestimmt in zurückhaltenden, langlebigen Oberflächen für Ihre Architektur.',
+                        image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=85'
+                    },
+                    {
+                        id: 'balconeras',
+                        tag: 'Großformat · Verbindung & Effizienz',
+                        title: 'Panorama-Balkontüren',
+                        shortDesc: 'Großflächige Balkontüren mit leichtgängigem Lauf, die Räume zu Terrassen und Gärten öffnen und für mehr Helligkeit sowie weniger Außenlärm sorgen.',
+                        comfort: 'Dichter Abschluss und ausgewogene Dämmung gegen Zugluft, Temperatur und Außenlärm.',
+                        design: 'Schmale Profile und bündige Schwellendetails für fließende Übergänge.',
+                        custom: 'Angepasst an Maße, Durchgang und Stil jedes Hauses oder Raums.',
+                        image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85'
+                    },
+                    {
+                        id: 'lucernarios',
+                        tag: 'Zenitales Licht · Architektonische Klarheit',
+                        title: 'Oberlichter & Dachverglasungen',
+                        shortDesc: 'Oberlichter mit sauberem Randabschluss bringen gleichmäßiges Tageslicht von oben in Flure, Treppen, Klassenräume und Innenbereiche.',
+                        comfort: 'Gleichmäßiges Tageslicht mit Wärmeregulierung und Regendichtheit.',
+                        design: 'Klare Anschlüsse und präzise Randdetails, die die Deckengeometrie betonen.',
+                        custom: 'Abmessungen und Ausführungen passend für jedes Dach, jeden Hof oder Raum.',
+                        image: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=900&q=85'
+                    },
+                    {
+                        id: 'estructuras',
+                        tag: 'Große Häuser, Schulen & Gebäude',
+                        title: 'Strukturen & Verglasungen nach Maß',
+                        shortDesc: 'Bauliche Lösungen, Verglasungen, Treppen und Metallkonstruktionen für große Häuser, Schulen und stark frequentierte Gebäude.',
+                        comfort: 'Stabilität, Sicherheit und zuverlässige Funktion über Jahre bei geringem Pflegeaufwand.',
+                        design: 'Klare, funktionale Metallarchitektur für Weite und gestalterische Ruhe.',
+                        custom: 'Geplant und montiert entsprechend den Anforderungen jedes Bauvorhabens.',
+                        image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=85'
+                    }
+                ],
+                projects: [
+                    {
+                        badge: 'Großes Wohnhaus · Balkontüren & Fenster',
+                        title: 'Mehr Licht, Gelassenheit und Effizienz im Zuhause',
+                        desc: 'In diesem großen Haus öffneten wir die Wohnbereiche mit sorgfältig detaillierten Balkontüren und Fenstern zum Garten – für mehr Tageslicht, weniger Außenlärm und bessere Energieeffizienz.',
+                        interestKey: 'balconeras',
+                        image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85'
+                    },
+                    {
+                        badge: 'Schulgebäude · Oberlichter & Räume',
+                        title: 'Helle, gelassene Lernräume zum Wohlfühlen',
+                        desc: 'Maßnahmen zur Verbesserung von Tageslicht, Dämpfung von Außenlärm und Wärmekomfort in Schulräumen – für eine angenehme, effiziente Lernumgebung.',
+                        interestKey: 'lucernarios',
+                        image: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=900&q=85'
+                    },
+                    {
+                        badge: 'Gebäude & Architektur · Konstruktionsdetail',
+                        title: 'Zenitale Klarheit und Effizienz im Großformat',
+                        desc: 'Fenster-, Oberlicht- und Strukturlösungen für Gebäude und weitläufige Anlagen – verbinden architektonisches Detail, Beständigkeit und langfristige Energieeffizienz.',
+                        interestKey: 'estructuras',
+                        image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85'
+                    }
+                ]
+            },
+
+            ru: {
+                code: 'RU',
+                brandSubtitle: 'Алюминиевая архитектура и конструкции',
+                heroImg: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85',
+                heroAlt: 'Балконные двери большого формата и окна с естественным светом в доме',
+                aboutImg: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=85',
+                aboutAlt: 'Окно с проработанным узлом примыкания и дневным светом в спокойном интерьере',
+                navSolutions: 'Решения',
+                navProjects: 'Проекты',
+                navAbout: 'Семейный опыт',
+                navContact: 'Контакты',
+                navCta: 'Обсудить',
+                mobileCta: 'Расскажите о вашей идее',
+                mobileThemeLabelTitle: 'Внешний вид',
+                darkModeText: 'Тёмная тема',
+                lightModeText: 'Светлая тема',
+                heroBadge: 'Семейная традиция · Алюминий и конструкции',
+                heroTitlePart1: 'Больше света, безмятежности и стиля для',
+                heroTitleHighlight: 'комфортного дома.',
+                heroDesc: 'Мы консультируем, проектируем и устанавливаем окна, балконные двери большого формата, зенитные фонари и металлоконструкции на заказ. Привносим естественный свет, снижение уличного шума и энергоэффективность в большие дома, школы и здания.',
+                heroBtnPrimary: 'Смотреть проекты',
+                heroBtnSecondary: 'Получить консультацию',
+                solEyebrow: 'Дизайн и энергоэффективность в каждом пространстве',
+                solHeading: 'Наши решения',
+                solSubheading: 'Мы подбираем и настраиваем каждое решение индивидуально, чтобы наполнить пространство светом, защитой от внешнего шума и энергоэффективностью.',
+                btnDiscover: 'Подробнее',
+                btnQuote: 'Узнать стоимость',
+                projEyebrow: 'Реальный опыт',
+                projHeading: 'Решения, которые мы воплотили',
+                projSubheading: 'Мы работали с большими домами, школами и зданиями, улучшая освещённость, снижение внешнего шума и тепловой комфорт. Адаптируем идею под ваш проект.',
+                btnWantThis: 'Хочу так же',
+                aboutEyebrow: 'Семейная традиция и опыт',
+                aboutHeading: 'Поколения, посвящённые качеству жизни через архитектурный металл.',
+                aboutBody: 'Мы — семейная традиция с многолетним опытом консультирования, подбора и монтажа алюминиевых систем и металлоконструкций для зданий, школ и больших домов. Мы знаем, что меняет пространство: больше дневного света, заметное ослабление уличного шума для спокойной атмосферы и энергоэффективность для комфортного и современного быта.',
+                aboutQuote: '«Продуманное окно или зенитный фонарь не просто обрамляет свет и вид — он дарит внутреннее спокойствие и повышает комфорт каждого дня.»',
+                aboutBodyExtra: 'Каждый проект — от просторного загородного дома до школы или общественного здания — сопровождается внимательно, чтобы дизайн и комфорт служили долгие годы.',
+                aboutPillar1Title: 'Свет и спокойствие',
+                aboutPillar1Desc: 'Более светлые помещения с меньшим уличным шумом.',
+                aboutPillar2Title: 'Энергоэффективность',
+                aboutPillar2Desc: 'Комфортный микроклимат круглый год и экономия ресурсов.',
+                aboutPillar3Title: 'Традиция и опыт',
+                aboutPillar3Desc: 'Опыт работы в больших домах, школах и зданиях.',
+                contactEyebrow: 'Мы всегда на связи',
+                contactHeading: 'Расскажите о вашей задаче',
+                contactSubheading: 'Хотите ли вы добавить света, снизить уличный шум и повысить энергоэффективность дома или планируете школу, здание или большой дом — напишите нам для консультации.',
+                contactPhoneLabel: 'Позвоните нам',
+                contactEmailLabel: 'Напишите на почту',
+                contactAddressLabel: 'Консультации и проекты',
+                formNameLabel: 'Ваше имя *',
+                formNamePlaceholder: 'Например, Анна Смирнова',
+                formPhoneLabel: 'Телефон *',
+                formPhonePlaceholder: 'Например, +34 600 123 456',
+                formEmailLabel: 'Электронная почта *',
+                formEmailPlaceholder: 'you@email.com',
+                formInterestLabel: 'Что вас интересует?',
+                formMessageLabel: 'Кратко опишите вашу идею *',
+                formMessagePlaceholder: 'Например, окна, балконные двери или зенитный фонарь с большим светом и меньшим шумом...',
+                formPrivacy: 'Я принимаю политику конфиденциальности для связи со мной по моему запросу.',
+                formSubmit: 'Отправить запрос без обязательств',
+                errName: 'Пожалуйста, укажите ваше имя.',
+                errPhone: 'Укажите контактный телефон.',
+                errEmail: 'Введите корректный адрес почты.',
+                errMessage: 'Расскажите немного о вашей задаче.',
+                errPrivacy: 'Пожалуйста, отметьте это поле для отправки.',
+                footerTagline: 'Свет, спокойствие и эффективность на заказ',
+                footerCopyright: '© 2026 ARQUITECTURA DEL ALUMINIO. Консультации, проектирование и монтаж.',
+                footerLegal: 'Правовая информация',
+                footerPrivacy: 'Конфиденциальность',
+                modalBenefit1Title: 'Свет, спокойствие и эффективность',
+                modalBenefit2Title: 'Архитектурный узел и дизайн',
+                modalBenefit3Title: 'Под ваш проект',
+                modalCta: 'Рассчитать стоимость',
+                toastSelectedTitle: 'Идея выбрана',
+                toastSelectedMsg: 'Заполните контакты ниже, и мы с радостью проконсультируем вас.',
+                toastErrTitle: 'Не заполнены поля',
+                toastErrMsg: 'Пожалуйста, проверьте поля, отмеченные красным.',
+                toastSentTitle: 'Сообщение отправлено!',
+                toastSentMsg: 'Спасибо за обращение. Мы свяжемся с вами в ближайшее время.',
+                prefillTemplate: (idea) => `Здравствуйте! Мне понравилась идея «${idea}», хотел(а) бы получить консультацию для моего проекта.`,
+                interestOptions: [
+                    { value: 'ventanas', label: 'Окна и шумоизоляция' },
+                    { value: 'balconeras', label: 'Панорамные балконные двери и эффективность' },
+                    { value: 'lucernarios', label: 'Зенитные фонари и естественный свет' },
+                    { value: 'estructuras', label: 'Конструкции / Школы и здания' },
+                    { value: 'integral', label: 'Большой дом или комплексный проект' }
+                ],
+                solutions: [
+                    {
+                        id: 'ventanas',
+                        tag: 'Деталь узла · Свет и комфорт',
+                        title: 'Энергоэффективные окна',
+                        shortDesc: 'Окна с аккуратным примыканием и точным притвором наполняют комнаты естественным светом, снижают уличный шум и сохраняют тепло.',
+                        comfort: 'Теплоизоляция и ослабление шума от окружения для спокойной обстановки внутри.',
+                        design: 'Аккуратные штапики и узлы примыкания, подчёркивающие пропорции проёма.',
+                        custom: 'Подбираются под размеры и сдержанную отделку, гармонирующую с архитектурой.',
+                        image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=85'
+                    },
+                    {
+                        id: 'balconeras',
+                        tag: 'Большой формат · Связь с садом и эффективность',
+                        title: 'Панорамные балконные двери',
+                        shortDesc: 'Широкие балконные двери с плавным ходом открывают комнаты к террасе и саду, давая больше света и меньше уличного шума.',
+                        comfort: 'Надёжный притвор и сбалансированная изоляция от сквозняков, перепадов температур и шума.',
+                        design: 'Стройные профили и ровные пороги, создающие цельный визуальный переход.',
+                        custom: 'Подбираются по габаритам, проходу и стилю каждого дома или помещения.',
+                        image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85'
+                    },
+                    {
+                        id: 'lucernarios',
+                        tag: 'Верхний свет · Архитектурная ясность',
+                        title: 'Зенитные фонари',
+                        shortDesc: 'Зенитные фонари и светопрозрачные проёмы с проработанным примыканием наполняют ровным верхним светом холлы, лестницы, классы и комнаты.',
+                        comfort: 'Ровный дневной свет с контролем тепла и герметичностью при осадках.',
+                        design: 'Чистые узлы и аккуратное обрамление, подчёркивающее геометрию перекрытия.',
+                        custom: 'Размеры и решения подбираются под конкретную кровлю, двор или зал.',
+                        image: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=900&q=85'
+                    },
+                    {
+                        id: 'estructuras',
+                        tag: 'Большие дома, школы и здания',
+                        title: 'Конструкции и остекление на заказ',
+                        shortDesc: 'Конструктивные решения, остекление, лестницы и металлические элементы для больших домов, школ и зданий с активной эксплуатацией.',
+                        comfort: 'Прочность, безопасность и стабильная работа на годы вперёд при простом уходе.',
+                        design: 'Лаконичная металлическая архитектура для простора и единого стиля.',
+                        custom: 'Проектируются и монтируются с учётом задач конкретного здания или объекта.',
+                        image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=85'
+                    }
+                ],
+                projects: [
+                    {
+                        badge: 'Большой дом · Балконные двери и окна',
+                        title: 'Больше света, спокойствия и эффективности дома',
+                        desc: 'В этом большом доме мы открыли жилые зоны к саду продуманными балконными дверями и окнами, добившись большего света, меньшего внешнего шума и лучшей энергоэффективности.',
+                        interestKey: 'balconeras',
+                        image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85'
+                    },
+                    {
+                        badge: 'Школьное пространство · Фонари и классы',
+                        title: 'Светлые и спокойные помещения для учёбы',
+                        desc: 'Решения по улучшению естественного освещения, снижения внешнего шума и теплового комфорта в школах для спокойной и продуктивной среды.',
+                        interestKey: 'lucernarios',
+                        image: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=900&q=85'
+                    },
+                    {
+                        badge: 'Здание и архитектура · Узловые решения',
+                        title: 'Верхний свет и эффективность в масштабе',
+                        desc: 'Оконные, зенитные и конструктивные решения для зданий и просторных объектов, объединяющие архитектурный узел, надёжность и долгосрочную энергоэффективность.',
+                        interestKey: 'estructuras',
+                        image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85'
+                    }
+                ]
+            }
+        };
+
+        let currentLang = localStorage.getItem('siteLang') || 'es';
+        if (!translations[currentLang]) currentLang = 'es';
+
+        // Inicialización al cargar la página
+        document.addEventListener('DOMContentLoaded', () => {
+            applyLanguage(currentLang, false);
+            updateThemeUI();
+            if (window.lucide) lucide.createIcons();
+        });
+
+        // 2. GESTIÓN DEL DROPDOWN DE IDIOMAS
+        function toggleLangDropdown(event) {
+            if (event) event.stopPropagation();
+            const menu = document.getElementById('lang-dropdown-menu');
+            const btn = document.getElementById('lang-dropdown-btn');
+            const chevron = document.getElementById('lang-chevron');
+            const isHidden = menu.classList.contains('hidden');
+
+            if (isHidden) {
+                menu.classList.remove('hidden');
+                btn.setAttribute('aria-expanded', 'true');
+                chevron.style.transform = 'rotate(180deg)';
+            } else {
+                closeLangDropdown();
+            }
+        }
+
+        function closeLangDropdown() {
+            const menu = document.getElementById('lang-dropdown-menu');
+            const btn = document.getElementById('lang-dropdown-btn');
+            const chevron = document.getElementById('lang-chevron');
+            if (menu && !menu.classList.contains('hidden')) {
+                menu.classList.add('hidden');
+                btn.setAttribute('aria-expanded', 'false');
+                chevron.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        document.addEventListener('click', (e) => {
+            const container = document.getElementById('lang-dropdown-container');
+            if (container && !container.contains(e.target)) {
+                closeLangDropdown();
+            }
+        });
+
+        function setLanguage(lang) {
+            if (!translations[lang]) return;
+            currentLang = lang;
+            localStorage.setItem('siteLang', lang);
+            applyLanguage(lang, true);
+            closeLangDropdown();
+        }
+
+        function applyLanguage(lang, showFeedback = false) {
+            const t = translations[lang];
+            document.documentElement.lang = lang;
+
+            // Actualizar código visible en el botón y resaltar activo
+            document.getElementById('current-lang-code').textContent = t.code;
+            document.querySelectorAll('.lang-option').forEach(btn => {
+                const isSelected = btn.getAttribute('data-lang-opt') === lang;
+                btn.classList.toggle('bg-alu-bronze/15', isSelected);
+                btn.classList.toggle('font-bold', isSelected);
+            });
+
+            // Traducir todos los elementos estáticos con data-i18n
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) {
+                    el.textContent = t[key];
+                }
+            });
+
+            // Traducir placeholders del formulario
+            document.getElementById('nombre').placeholder = t.formNamePlaceholder;
+            document.getElementById('telefono').placeholder = t.formPhonePlaceholder;
+            document.getElementById('email').placeholder = t.formEmailPlaceholder;
+            document.getElementById('mensaje').placeholder = t.formMessagePlaceholder;
+
+            // Actualizar imágenes principales y textos alt según idioma
+            const heroImg = document.getElementById('hero-img');
+            if (heroImg && t.heroImg) {
+                heroImg.src = t.heroImg;
+                heroImg.alt = t.heroAlt;
+            }
+            const aboutImg = document.getElementById('about-img');
+            if (aboutImg && t.aboutImg) {
+                aboutImg.src = t.aboutImg;
+                aboutImg.alt = t.aboutAlt;
+            }
+
+            // Actualizar opciones del <select> conservando selección
+            const selectEl = document.getElementById('interes');
+            const prevVal = selectEl.value;
+            selectEl.innerHTML = t.interestOptions.map(opt => `<option value="${opt.value}">${opt.label}</option>`).join('');
+            if (prevVal && t.interestOptions.some(o => o.value === prevVal)) {
+                selectEl.value = prevVal;
+            }
+
+            // Re-renderizar tarjetas dinámicas
+            renderSolutions();
+            renderProjects();
+            updateThemeUI();
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // 3. GESTIÓN DEL SWITCH LIGHT / DARK MODE
+        function toggleTheme() {
+            const html = document.documentElement;
+            const isDark = html.classList.toggle('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            updateThemeUI();
+        }
+
+        function updateThemeUI() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const t = translations[currentLang];
+            const mobileLabel = document.getElementById('mobile-theme-label');
+            if (mobileLabel && t) {
+                mobileLabel.textContent = isDark ? t.lightModeText : t.darkModeText;
+            }
+        }
+
+        // 4. RENDERIZADO DE LAS 4 SOLUCIONES PRINCIPALES
+        function renderSolutions() {
+            const t = translations[currentLang];
+            const grid = document.getElementById('solutions-grid');
+            grid.innerHTML = t.solutions.map(sol => `
+                <article class="theme-card rounded-2xl overflow-hidden border shadow-sm hover:shadow-xl flex flex-col justify-between group">
+                    <div>
+                        <div class="relative aspect-[16/10] overflow-hidden bg-alu-dark">
+                            <img src="${sol.image}" 
+                                 alt="${sol.title}" 
+                                 onerror="this.src='https://placehold.co/800x500/181A1D/9E7B56?text=${encodeURIComponent(sol.title)}'"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <span class="absolute top-4 left-4 bg-black/75 backdrop-blur-sm text-white text-[11px] uppercase tracking-wider px-3 py-1.5 rounded-md font-medium">
+                                ${sol.tag}
+                            </span>
+                        </div>
+                        <div class="p-6 sm:p-8">
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold group-hover:text-alu-bronze transition-colors">${sol.title}</h3>
+                            <p class="theme-text-muted text-sm mt-3 leading-relaxed">${sol.shortDesc}</p>
+                        </div>
+                    </div>
+                    <div class="px-6 sm:px-8 pb-6 sm:pb-8 flex items-center gap-3">
+                        <button onclick="openSolutionModal('${sol.id}')" class="py-3 px-5 rounded-lg border theme-border hover:border-alu-bronze text-xs uppercase tracking-wider font-semibold transition-colors">
+                            ${t.btnDiscover}
+                        </button>
+                        <button onclick="selectProjectIdea('${sol.title.replace(/'/g, "\\'")}', '${sol.id}')" class="flex-1 py-3 px-5 rounded-lg bg-alu-bronze hover:bg-alu-bronze-hover text-white text-xs uppercase tracking-wider font-semibold transition-colors">
+                            ${t.btnQuote}
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // 5. RENDERIZADO DE LOS 3 PROYECTOS REALES
+        function renderProjects() {
+            const t = translations[currentLang];
+            const grid = document.getElementById('projects-grid');
+            grid.innerHTML = t.projects.map(proj => `
+                <article class="theme-card rounded-2xl overflow-hidden border shadow-sm flex flex-col justify-between group">
+                    <div>
+                        <div class="relative aspect-[4/3] overflow-hidden bg-alu-dark">
+                            <img src="${proj.image}" 
+                                 alt="${proj.title}" 
+                                 onerror="this.src='https://placehold.co/800x600/181A1D/ECEEF0?text=${encodeURIComponent(proj.title)}'"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <span class="absolute top-4 left-4 bg-black/75 backdrop-blur-sm text-white text-[11px] uppercase tracking-wider px-3 py-1 rounded-md">
+                                ${proj.badge}
+                            </span>
+                        </div>
+                        <div class="p-6 sm:p-8">
+                            <h3 class="font-display text-2xl font-bold">${proj.title}</h3>
+                            <p class="theme-text-muted text-sm mt-3 leading-relaxed">${proj.desc}</p>
+                        </div>
+                    </div>
+                    <div class="px-6 sm:px-8 pb-6 sm:pb-8">
+                        <button onclick="selectProjectIdea('${proj.title.replace(/'/g, "\\'")}', '${proj.interestKey}')" 
+                                class="w-full py-3 px-5 rounded-lg border theme-border hover:bg-alu-bronze hover:text-white hover:border-alu-bronze text-xs uppercase tracking-wider font-semibold transition-all flex items-center justify-center gap-2">
+                            <span>${t.btnWantThis}</span>
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // 6. MODAL DE DETALLE SIMPLIFICADO
+        function openSolutionModal(id) {
+            const t = translations[currentLang];
+            const sol = t.solutions.find(s => s.id === id);
+            if (!sol) return;
+
+            document.getElementById('modal-img').src = sol.image;
+            document.getElementById('modal-tag').textContent = sol.tag;
+            document.getElementById('modal-title').textContent = sol.title;
+            document.getElementById('modal-desc').textContent = sol.shortDesc;
+            document.getElementById('modal-val-comfort').textContent = sol.comfort;
+            document.getElementById('modal-val-design').textContent = sol.design;
+            document.getElementById('modal-val-custom').textContent = sol.custom;
+
+            document.getElementById('modal-cta-btn').onclick = () => {
+                closeSolutionModal();
+                selectProjectIdea(sol.title, sol.id);
+            };
+
+            const modal = document.getElementById('solution-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeSolutionModal() {
+            const modal = document.getElementById('solution-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 7. PRESELECCIONAR IDEA EN EL FORMULARIO ("QUIERO ALGO ASÍ")
+        function selectProjectIdea(ideaText, selectValue) {
+            const t = translations[currentLang];
+            const selectEl = document.getElementById('interes');
+            const msgEl = document.getElementById('mensaje');
+
+            if (selectValue && selectEl) {
+                selectEl.value = selectValue;
+            }
+            msgEl.value = t.prefillTemplate(ideaText);
+            
+            document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => document.getElementById('nombre').focus(), 600);
+            showToast(t.toastSelectedTitle, t.toastSelectedMsg);
+        }
+
+        // 8. VALIDACIÓN Y ENVÍO DEL FORMULARIO
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const t = translations[currentLang];
+            let valid = true;
+
+            const nombre = document.getElementById('nombre').value.trim();
+            const telefono = document.getElementById('telefono').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const mensaje = document.getElementById('mensaje').value.trim();
+            const privacidad = document.getElementById('privacidad').checked;
+
+            document.getElementById('err-nombre').classList.toggle('hidden', nombre.length >= 2);
+            if (nombre.length < 2) valid = false;
+
+            document.getElementById('err-telefono').classList.toggle('hidden', telefono.length >= 7);
+            if (telefono.length < 7) valid = false;
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            document.getElementById('err-email').classList.toggle('hidden', emailRegex.test(email));
+            if (!emailRegex.test(email)) valid = false;
+
+            document.getElementById('err-mensaje').classList.toggle('hidden', mensaje.length >= 5);
+            if (mensaje.length < 5) valid = false;
+
+            document.getElementById('err-privacidad').classList.toggle('hidden', privacidad);
+            if (!privacidad) valid = false;
+
+            if (!valid) {
+                showToast(t.toastErrTitle, t.toastErrMsg, true);
+                return;
+            }
+
+            e.target.reset();
+            showToast(t.toastSentTitle, t.toastSentMsg);
+        }
+
+        // 9. MENÚ MÓVIL Y TOAST
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        let toastTimeout;
+        function showToast(title, message, isError = false) {
+            const toast = document.getElementById('toast-notification');
+            const iconWrap = document.getElementById('toast-icon-wrap');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = message;
+
+            iconWrap.className = isError ? 'text-red-400 shrink-0' : 'text-alu-bronze shrink-0';
+            iconWrap.innerHTML = isError
+                ? '<i data-lucide="alert-circle" class="w-6 h-6"></i>'
+                : '<i data-lucide="check-circle-2" class="w-6 h-6"></i>';
+            if (window.lucide) lucide.createIcons();
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 4000);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeSolutionModal();
+                closeLangDropdown();
+            }
+        });
+    </script>
+</body>
+</html>
